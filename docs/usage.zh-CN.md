@@ -7,14 +7,20 @@ cc-connect 完整功能使用指南。
 - [会话管理](#会话管理)
 - [权限模式](#权限模式)
 - [API Provider 管理](#api-provider-管理)
+- [模型选择](#模型选择)
+- [工作目录切换（`/dir`、`/cd`）](#工作目录切换dircd)
 - [飞书配置 CLI](#飞书配置-cli)
+- [微信个人号配置 CLI](#微信个人号配置-cli)
 - [Claude Code Router 集成](#claude-code-router-集成)
 - [语音消息（语音转文字）](#语音消息语音转文字)
 - [语音回复（文字转语音）](#语音回复文字转语音)
+- [图片与文件回传](#图片与文件回传)
 - [定时任务 (Cron)](#定时任务-cron)
 - [多机器人中继](#多机器人中继)
 - [守护进程模式](#守护进程模式)
 - [多工作区模式](#多工作区模式)
+- [Web 管理后台（Beta）](#web-管理后台beta)
+- [Bridge — 外部适配器接入（Beta）](#bridge--外部适配器接入beta)
 - [配置参考](#配置参考)
 
 ---
@@ -32,6 +38,8 @@ cc-connect 完整功能使用指南。
 | `/history [n]` | 查看最近 n 条消息 |
 | `/usage` | 查看账号/模型限额使用情况 |
 | `/provider [...]` | 管理 API Provider |
+| `/model [switch <alias>]` | 列出可用模型或按别名切换 |
+| `/dir [路径]` | 查看或切换 Agent 工作目录 |
 | `/allow <工具名>` | 预授权工具 |
 | `/reasoning [等级]` | 查看或切换推理强度（Codex）|
 | `/mode [名称]` | 查看或切换权限模式 |
@@ -53,6 +61,7 @@ cc-connect 完整功能使用指南。
 |------|--------|------|
 | 默认 | `default` | 每次工具调用需确认 |
 | 接受编辑 | `acceptEdits` / `edit` | 文件编辑自动通过 |
+| 自动模式 | `auto` | 由 Claude 自动判断何时需要确认 |
 | 计划模式 | `plan` | 只规划不执行 |
 | YOLO | `bypassPermissions` / `yolo` | 全部自动通过 |
 
@@ -101,7 +110,7 @@ mode = "default"
 运行时切换：
 ```
 /mode          # 查看当前和可用模式
-/mode yolo     # 切换到 YOLO
+/mode yolo     # 切换到 YOLO 模式
 /mode default  # 切回默认
 ```
 
@@ -128,12 +137,24 @@ api_key = "sk-xxx"
 base_url = "https://api.relay-service.com"
 model = "claude-sonnet-4-20250514"
 
-# MiniMax — 兼容 OpenAI 接口，204K 超长上下文
+[[projects.agent.providers.models]]
+model = "claude-sonnet-4-20250514"
+alias = "sonnet"
+
+[[projects.agent.providers.models]]
+model = "claude-opus-4-20250514"
+alias = "opus"
+
+[[projects.agent.providers.models]]
+model = "claude-haiku-3-5-20241022"
+alias = "haiku"
+
+# MiniMax — 兼容 OpenAI 接口，1M 超长上下文
 [[projects.agent.providers]]
 name = "minimax"
 api_key = "your-minimax-api-key"
 base_url = "https://api.minimax.io/v1"
-model = "MiniMax-M2.5"
+model = "MiniMax-M2.7"
 
 # Bedrock、Vertex 等
 [[projects.agent.providers]]
@@ -173,6 +194,75 @@ cc-connect provider import --project my-backend  # 从 cc-switch 导入
 
 ---
 
+## 模型选择
+
+通过 `[[providers.models]]` 为每个 Provider 预配置可选模型列表。每个条目包含 `model`（模型标识符）和可选的 `alias`（别名，显示在 `/model` 中）。
+
+### 配置模型
+
+```toml
+[[projects.agent.providers]]
+name = "openai"
+api_key = "sk-xxx"
+
+[[projects.agent.providers.models]]
+model = "gpt-5.3-codex"
+alias = "codex"
+
+[[projects.agent.providers.models]]
+model = "gpt-5.4"
+alias = "gpt"
+
+[[projects.agent.providers.models]]
+model = "gpt-5.3-codex-spark"
+alias = "spark"
+```
+
+### 聊天命令
+
+```
+/model              列出可用模型（格式：alias - model）
+/model switch <alias>      按别名切换模型
+/model switch <name>       按完整名称切换模型
+/model <alias>             兼容旧写法，仍然可用
+```
+
+配置了 `models` 时，`/model` 直接显示该列表，不发起 API 请求。未配置时，自动从 Provider API 获取或使用内置备选列表。
+
+---
+
+## 工作目录切换（`/dir`、`/cd`）
+
+可直接在聊天中切换 Agent 下一次会话的工作目录。
+
+### 聊天命令
+
+```
+/dir                    查看当前工作目录和最近历史
+/dir <路径>             切换到指定路径（相对或绝对）
+/dir <序号>             按历史序号切换目录
+/dir -                  返回上一个目录
+/dir help               查看命令用法
+/cd <路径>              `/dir <路径>` 的兼容别名
+```
+
+### 行为说明
+
+- 目录切换会作用于当前项目的下一次会话。
+- 相对路径基于当前 Agent 工作目录解析。
+- 目录历史按项目隔离，可通过序号快速切换。
+- `/cd` 为兼容保留，建议优先使用 `/dir`。
+
+示例：
+
+```text
+/dir ../another-repo
+/dir 2
+/dir -
+```
+
+---
+
 ## 飞书配置 CLI
 
 可以直接通过 CLI 完成飞书/Lark 机器人创建或关联，并自动写回 `config.toml`：
@@ -198,6 +288,42 @@ cc-connect feishu bind --project my-project --app cli_xxx:sec_xxx
 - 项目存在但没有 `feishu/lark` 平台时会自动补一个平台配置。
 - 命令会回填凭证（`app_id` / `app_secret`）；扫码新建场景下飞书通常会预配权限和事件订阅。
 - 建议在飞书开放平台再核验一次发布状态与可用范围。
+
+---
+
+## 微信个人号配置 CLI
+
+个人微信走 **ilink 机器人网关**（HTTP 长轮询，与 OpenClaw `openclaw-weixin` 同类）。可直接用 CLI 扫码登录或绑定已有 Token，并写回 `config.toml`。
+
+**完整图文流程与配置项说明见：[docs/weixin.md](./weixin.md)。**
+
+```bash
+# 推荐：终端展示二维码 + URL，微信扫码确认后自动写配置
+cc-connect weixin setup --project my-project
+
+# 已有 Bearer Token（例如从 OpenClaw 导出）
+cc-connect weixin bind --project my-project --token '<token>'
+cc-connect weixin setup --project my-project --token '<token>'
+
+# 强制只走扫码（不接受 --token）
+cc-connect weixin new --project my-project
+```
+
+区别说明：
+
+- `setup`：未传 `--token` 时走扫码；传了 `--token` 时等同绑定并可选校验。
+- `new`：强制扫码。
+- `bind`：强制绑定，必须 `--token`。
+
+行为说明：
+
+- `--project` 不存在时会自动创建项目；项目里没有 `weixin` 平台时会自动追加一块 `[[projects.platforms]]`。
+- 扫码成功后会写入 `token`，以及网关返回的 `base_url`（若有）、`ilink_bot_id` → `account_id` 等。
+- 默认 `--set-allow-from-empty=true`：若 `allow_from` 为空，会用扫码用户的 ilink ID 预填，便于收紧权限。
+- 绑定时默认调用 `getUpdates` 校验 Token；可用 `--skip-verify` 跳过。
+- 首次使用后请在微信里 **先发一条消息**，以便缓存 `context_token`，否则可能无法回复。
+
+常用参数：`--api-url`、`--cdn-url`、`--timeout`、`--qr-image`、`--route-tag`、`--bot-type`、`--debug`（详见 `cc-connect weixin help` 或 [weixin.md](./weixin.md)）。
 
 ---
 
@@ -307,6 +433,75 @@ api_key = "sk-xxx"
 
 ---
 
+## 图片与文件回传
+
+当 Agent 在本地生成了图片、PDF、日志包、报表等文件，需要把结果直接发回当前聊天时，可以使用 `cc-connect send` 的附件模式。
+
+**当前支持平台：**
+- 飞书
+- Telegram
+
+### 什么时候需要先执行 setup
+
+如果当前 Agent 不是“原生 system prompt 注入”类型，升级到包含该功能的版本后，建议先在聊天里执行一次：
+
+```text
+/bind setup
+```
+
+或者：
+
+```text
+/cron setup
+```
+
+这两个命令写入的是同一份 cc-connect 指令。执行任意一个即可。这样 Agent 才会知道：
+- 普通文本回复直接正常输出
+- 生成附件后用 `cc-connect send --image/--file` 回传
+
+如果你以前已经执行过 setup，也建议升级后重新执行一次，以刷新到最新指令。
+
+### 配置开关
+
+如果你想禁用 agent 主动回传附件，可以在 `config.toml` 里加入：
+
+```toml
+attachment_send = "off"
+```
+
+默认值是 `on`。这个开关与 agent 的 `/mode` 独立，只影响 `cc-connect send --image/--file` 这条图片/文件回传路径。
+
+### CLI 用法
+
+```bash
+cc-connect send --image /absolute/path/to/chart.png
+cc-connect send --file /absolute/path/to/report.pdf
+cc-connect send --file /absolute/path/to/report.pdf --image /absolute/path/to/chart.png
+```
+
+说明：
+- `--image` 用于图片附件。
+- `--file` 用于任意文件附件。
+- `--message` 可选，用于先发一段说明文字，再发附件。
+- `--image` 和 `--file` 都可以重复多次。
+- 建议使用绝对路径，避免 Agent 当前工作目录变化导致找不到文件。
+- 如果设置了 `attachment_send = "off"`，图片/文件回传会被拒绝，但普通文本回复仍然正常。
+
+### 典型场景
+
+1. Agent 生成了截图或图表，需要直接发给用户。
+2. Agent 生成了 PDF、Markdown 导出、日志包或补丁文件，需要作为附件交付。
+3. Agent 想告诉用户“结果已生成”，同时附上一个或多个文件。
+
+### 注意事项
+
+- 这个命令是给“附件回传”用的，不要拿它代替普通文本回复。
+- 只能发送本机上 Agent 可访问到的文件。
+- 必须存在活跃会话；如果当前项目没有活动聊天上下文，命令会失败。
+- 平台本身仍可能有文件大小或文件类型限制。
+
+---
+
 ## 定时任务 (Cron)
 
 创建自动执行的定时任务。
@@ -334,11 +529,13 @@ cc-connect cron list
 cc-connect cron del <job-id>
 ```
 
+可选：`--session-mode new-per-run` 每次触发使用新的 agent 会话（默认 `reuse` 与旧行为一致）。`--timeout-mins N` 设置单次调度最长等待分钟数（`0` 表示不限制；省略为 30 分钟）。
+
 ### 自然语言（Claude Code）
 
 > "每天早上6点帮我总结 GitHub trending"
 
-Claude Code 会自动创建定时任务。
+Claude Code 会自动创建定时任务。对依赖记忆文件的其他 Agent，先执行一次 `/cron setup` 或 `/bind setup`，效果相同。
 
 ---
 
@@ -412,6 +609,145 @@ type = "claudecode"
 
 ---
 
+## Web 管理后台（Beta）
+
+> **状态：Beta。** 此功能自 v1.2.2-beta.5 起可用，UI 和 API 在后续版本中可能调整。
+
+内嵌在二进制中的全功能管理界面，支持项目管理、会话管理、定时任务编辑、全局设置、聊天界面、多语言等。
+
+### 快速启用（聊天命令）
+
+最简单的方式，在聊天中发送：
+
+```
+/web setup
+```
+
+该命令会自动在 `config.toml` 中启用 **Management API** 和 **Bridge**，生成 token，并返回访问地址。首次启用后需要执行 `/restart` 使配置生效。
+
+启用后，打开返回的地址（默认 `http://localhost:9820`），用显示的 token 登录即可。
+
+### 查看状态
+
+```
+/web           # 或 /web status — 查看 Web 管理后台的地址和启用状态
+```
+
+### 手动配置
+
+在 `config.toml` 中添加：
+
+```toml
+[management]
+enabled = true
+port = 9820                     # 管理后台监听端口
+token = "your-secret-token"     # 登录 token；/web setup 会自动生成
+cors_origins = ["*"]            # 允许的 CORS 来源；留空则不设置 CORS 头
+```
+
+然后重启 cc-connect。
+
+### 构建选项
+
+Web 前端资源默认编译进二进制。如果想排除（减小约 1MB）：
+
+```bash
+make build-noweb
+# 或
+go build -tags 'no_web' ./cmd/cc-connect
+```
+
+使用 `no_web` 构建时，`/web` 命令会提示 Web 管理后台不可用。
+
+### Management API
+
+API 与 Web UI 共用同一端口。基础 URL：`http://<host>:<port>/api/v1`
+
+所有 API 请求需要 `Authorization: Bearer <token>` 请求头。
+
+主要接口：
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| `GET` | `/api/v1/status` | 系统状态（版本、运行时间、已连接平台） |
+| `POST` | `/api/v1/restart` | 重启 cc-connect |
+| `POST` | `/api/v1/reload` | 重新加载配置 |
+| `GET` | `/api/v1/projects` | 项目列表 |
+| `GET` | `/api/v1/sessions?project=<name>` | 查询项目的会话列表 |
+| `GET` | `/api/v1/cron` | 定时任务列表 |
+| `GET` | `/api/v1/settings` | 获取全局设置 |
+| `PATCH` | `/api/v1/settings` | 更新全局设置 |
+
+完整 API 参考：[management-api.md](./management-api.md)（[中文版](./management-api.zh-CN.md)）
+
+---
+
+## Bridge — 外部适配器接入（Beta）
+
+> **状态：Beta。** 此功能自 v1.2.2-beta.5 起可用，协议在后续版本中可能调整。
+
+Bridge 提供 WebSocket + REST 服务，让外部适配器（自定义 UI、机器人、脚本等）可以接入 cc-connect —— 发送消息、接收 Agent 事件、管理会话。
+
+### 通过聊天启用
+
+`/web setup` 命令会同时启用 Bridge 和管理后台，无需额外操作。
+
+### 手动配置
+
+在 `config.toml` 中添加：
+
+```toml
+[bridge]
+enabled = true
+port = 9810                     # Bridge 监听端口（与管理后台分开）
+token = "your-bridge-secret"    # WebSocket 和 REST 的认证 token
+path = "/bridge/ws"             # WebSocket 端点路径
+cors_origins = ["*"]            # 允许的 CORS 来源；留空则不设置 CORS
+```
+
+然后重启 cc-connect。
+
+### 认证方式
+
+所有 Bridge 连接需要 token 认证，支持三种方式：
+
+- URL 参数：`?token=<bridge-token>`
+- 请求头：`Authorization: Bearer <bridge-token>`
+- 请求头：`X-Bridge-Token: <bridge-token>`
+
+### WebSocket 接入
+
+连接地址：
+
+```
+ws://<host>:<bridge-port>/bridge/ws?token=<bridge-token>
+```
+
+WebSocket 支持双向通信 —— 向 Agent 发送消息，并实时接收 Agent 的文本回复、工具调用、权限请求等事件。
+
+### REST API
+
+与 WebSocket 共用同一端口。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| `GET` | `/bridge/sessions?session_key=...&project=...` | 查询会话列表 |
+| `POST` | `/bridge/sessions` | 创建新会话 |
+| `GET` | `/bridge/sessions/{id}?session_key=...&project=...` | 获取会话详情及历史 |
+| `DELETE` | `/bridge/sessions/{id}?session_key=...&project=...` | 删除会话 |
+| `POST` | `/bridge/sessions/switch` | 切换当前活跃会话 |
+
+完整协议参考：[bridge-protocol.md](./bridge-protocol.md)（[中文版](./bridge-protocol.zh-CN.md)）
+
+### 端口汇总
+
+| 服务 | 默认端口 | 配置块 |
+|------|---------|--------|
+| 管理后台（Web UI + API） | 9820 | `[management]` |
+| Bridge（WebSocket + REST） | 9810 | `[bridge]` |
+
+---
+
 ## 配置参考
 
 完整配置示例见 [config.example.toml](../config.example.toml)。
@@ -431,7 +767,7 @@ mode = "default"
 provider = "anthropic"
 
 [[projects.platforms]]
-type = "feishu"  # 或 dingtalk, telegram, slack, discord, wecom, line, qq, qqbot
+type = "feishu"  # 或 dingtalk, telegram, slack, discord, wecom, weixin, line, qq, qqbot
 
 [projects.platforms.options]
 # 平台特定配置

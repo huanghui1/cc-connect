@@ -119,76 +119,86 @@ func (i *I18n) SetLang(lang Language) {
 type MsgKey string
 
 const (
-	MsgStarting             MsgKey = "starting"
-	MsgThinking             MsgKey = "thinking"
-	MsgTool                 MsgKey = "tool"
-	MsgExecutionStopped     MsgKey = "execution_stopped"
-	MsgNoExecution          MsgKey = "no_execution"
-	MsgPreviousProcessing   MsgKey = "previous_processing"
-	MsgNoToolsAllowed       MsgKey = "no_tools_allowed"
-	MsgCurrentTools         MsgKey = "current_tools"
-	MsgCurrentSession       MsgKey = "current_session"
-	MsgToolAuthNotSupported MsgKey = "tool_auth_not_supported"
-	MsgToolAllowFailed      MsgKey = "tool_allow_failed"
-	MsgToolAllowedNew       MsgKey = "tool_allowed_new"
-	MsgError                MsgKey = "error"
-	MsgEmptyResponse        MsgKey = "empty_response"
-	MsgPermissionPrompt     MsgKey = "permission_prompt"
-	MsgPermissionAllowed    MsgKey = "permission_allowed"
-	MsgPermissionApproveAll MsgKey = "permission_approve_all"
-	MsgPermissionDenied     MsgKey = "permission_denied_msg"
-	MsgPermissionHint       MsgKey = "permission_hint"
-	MsgQuietOn              MsgKey = "quiet_on"
-	MsgQuietOff             MsgKey = "quiet_off"
-	MsgQuietGlobalOn        MsgKey = "quiet_global_on"
-	MsgQuietGlobalOff       MsgKey = "quiet_global_off"
-	MsgModeChanged          MsgKey = "mode_changed"
-	MsgModeNotSupported     MsgKey = "mode_not_supported"
-	MsgSessionRestarting    MsgKey = "session_restarting"
-	MsgSessionNotStarted    MsgKey = "session_not_started"
-	MsgLangChanged          MsgKey = "lang_changed"
-	MsgLangInvalid          MsgKey = "lang_invalid"
-	MsgLangCurrent          MsgKey = "lang_current"
-	MsgUnknownCommand       MsgKey = "unknown_command"
-	MsgHelp                 MsgKey = "message_help" // change from "help", which is used now for builtin command help
-	MsgHelpTitle            MsgKey = "help_title"
-	MsgHelpSessionSection   MsgKey = "help_session_section"
-	MsgHelpAgentSection     MsgKey = "help_agent_section"
-	MsgHelpToolsSection     MsgKey = "help_tools_section"
-	MsgHelpSystemSection    MsgKey = "help_system_section"
-	MsgHelpTip              MsgKey = "help_tip"
-	MsgListTitle            MsgKey = "list_title"
-	MsgListTitlePaged       MsgKey = "list_title_paged"
-	MsgListEmpty            MsgKey = "list_empty"
-	MsgListMore             MsgKey = "list_more"
-	MsgListPageHint         MsgKey = "list_page_hint"
-	MsgListSwitchHint       MsgKey = "list_switch_hint"
-	MsgListError            MsgKey = "list_error"
-	MsgHistoryEmpty         MsgKey = "history_empty"
-	MsgNameUsage            MsgKey = "name_usage"
-	MsgNameSet              MsgKey = "name_set"
-	MsgNameNoSession        MsgKey = "name_no_session"
-	MsgProviderNotSupported MsgKey = "provider_not_supported"
-	MsgProviderNone         MsgKey = "provider_none"
-	MsgProviderCurrent      MsgKey = "provider_current"
-	MsgProviderListTitle    MsgKey = "provider_list_title"
-	MsgProviderListEmpty    MsgKey = "provider_list_empty"
-	MsgProviderSwitchHint   MsgKey = "provider_switch_hint"
-	MsgProviderNotFound     MsgKey = "provider_not_found"
-	MsgProviderSwitched     MsgKey = "provider_switched"
-	MsgProviderCleared      MsgKey = "provider_cleared"
-	MsgProviderAdded        MsgKey = "provider_added"
-	MsgProviderAddUsage     MsgKey = "provider_add_usage"
-	MsgProviderAddFailed    MsgKey = "provider_add_failed"
-	MsgProviderRemoved      MsgKey = "provider_removed"
-	MsgProviderRemoveFailed MsgKey = "provider_remove_failed"
+	MsgStarting                  MsgKey = "starting"
+	MsgThinking                  MsgKey = "thinking"
+	MsgTool                      MsgKey = "tool"
+	MsgToolResult                MsgKey = "tool_result"
+	MsgToolResultFmtStatus       MsgKey = "tool_result_fmt_status"
+	MsgToolResultFmtExit         MsgKey = "tool_result_fmt_exit"
+	MsgToolResultFmtNoOutput     MsgKey = "tool_result_fmt_no_output"
+	MsgToolResultFmtOk           MsgKey = "tool_result_fmt_ok"
+	MsgToolResultFmtFailed       MsgKey = "tool_result_fmt_failed"
+	MsgExecutionStopped          MsgKey = "execution_stopped"
+	MsgNoExecution               MsgKey = "no_execution"
+	MsgPreviousProcessing        MsgKey = "previous_processing"
+	MsgMessageQueued             MsgKey = "message_queued"
+	MsgNoToolsAllowed            MsgKey = "no_tools_allowed"
+	MsgCurrentTools              MsgKey = "current_tools"
+	MsgCurrentSession            MsgKey = "current_session"
+	MsgToolAuthNotSupported      MsgKey = "tool_auth_not_supported"
+	MsgToolAllowFailed           MsgKey = "tool_allow_failed"
+	MsgToolAllowedNew            MsgKey = "tool_allowed_new"
+	MsgError                     MsgKey = "error"
+	MsgFailedToStartAgentSession MsgKey = "failed_to_start_agent_session"
+	MsgFailedToDeleteSession     MsgKey = "failed_to_delete_session"
+	MsgEmptyResponse             MsgKey = "empty_response"
+	MsgPermissionPrompt          MsgKey = "permission_prompt"
+	MsgPermissionAllowed         MsgKey = "permission_allowed"
+	MsgPermissionApproveAll      MsgKey = "permission_approve_all"
+	MsgPermissionDenied          MsgKey = "permission_denied_msg"
+	MsgPermissionHint            MsgKey = "permission_hint"
+	MsgQuietOn                   MsgKey = "quiet_on"
+	MsgQuietOff                  MsgKey = "quiet_off"
+	MsgQuietGlobalOn             MsgKey = "quiet_global_on"
+	MsgQuietGlobalOff            MsgKey = "quiet_global_off"
+	MsgModeChanged               MsgKey = "mode_changed"
+	MsgModeNotSupported          MsgKey = "mode_not_supported"
+	MsgSessionRestarting         MsgKey = "session_restarting"
+	MsgSessionNotStarted         MsgKey = "session_not_started"
+	MsgLangChanged               MsgKey = "lang_changed"
+	MsgLangInvalid               MsgKey = "lang_invalid"
+	MsgLangCurrent               MsgKey = "lang_current"
+	MsgUnknownCommand            MsgKey = "unknown_command"
+	MsgHelp                      MsgKey = "message_help" // change from "help", which is used now for builtin command help
+	MsgHelpTitle                 MsgKey = "help_title"
+	MsgHelpSessionSection        MsgKey = "help_session_section"
+	MsgHelpAgentSection          MsgKey = "help_agent_section"
+	MsgHelpToolsSection          MsgKey = "help_tools_section"
+	MsgHelpSystemSection         MsgKey = "help_system_section"
+	MsgHelpTip                   MsgKey = "help_tip"
+	MsgListTitle                 MsgKey = "list_title"
+	MsgListTitlePaged            MsgKey = "list_title_paged"
+	MsgListEmpty                 MsgKey = "list_empty"
+	MsgListMore                  MsgKey = "list_more"
+	MsgListPageHint              MsgKey = "list_page_hint"
+	MsgListSwitchHint            MsgKey = "list_switch_hint"
+	MsgListError                 MsgKey = "list_error"
+	MsgHistoryEmpty              MsgKey = "history_empty"
+	MsgNameUsage                 MsgKey = "name_usage"
+	MsgNameSet                   MsgKey = "name_set"
+	MsgNameNoSession             MsgKey = "name_no_session"
+	MsgProviderNotSupported      MsgKey = "provider_not_supported"
+	MsgProviderNone              MsgKey = "provider_none"
+	MsgProviderCurrent           MsgKey = "provider_current"
+	MsgProviderListTitle         MsgKey = "provider_list_title"
+	MsgProviderListEmpty         MsgKey = "provider_list_empty"
+	MsgProviderSwitchHint        MsgKey = "provider_switch_hint"
+	MsgProviderNotFound          MsgKey = "provider_not_found"
+	MsgProviderSwitched          MsgKey = "provider_switched"
+	MsgProviderCleared           MsgKey = "provider_cleared"
+	MsgProviderAdded             MsgKey = "provider_added"
+	MsgProviderAddUsage          MsgKey = "provider_add_usage"
+	MsgProviderAddFailed         MsgKey = "provider_add_failed"
+	MsgProviderRemoved           MsgKey = "provider_removed"
+	MsgProviderRemoveFailed      MsgKey = "provider_remove_failed"
 
-	MsgVoiceNotEnabled       MsgKey = "voice_not_enabled"
-	MsgVoiceNoFFmpeg         MsgKey = "voice_no_ffmpeg"
-	MsgVoiceTranscribing     MsgKey = "voice_transcribing"
-	MsgVoiceTranscribed      MsgKey = "voice_transcribed"
-	MsgVoiceTranscribeFailed MsgKey = "voice_transcribe_failed"
-	MsgVoiceEmpty            MsgKey = "voice_empty"
+	MsgVoiceNotEnabled               MsgKey = "voice_not_enabled"
+	MsgVoiceUsingPlatformRecognition MsgKey = "voice_using_platform_recognition"
+	MsgVoiceNoFFmpeg                 MsgKey = "voice_no_ffmpeg"
+	MsgVoiceTranscribing             MsgKey = "voice_transcribing"
+	MsgVoiceTranscribed              MsgKey = "voice_transcribed"
+	MsgVoiceTranscribeFailed         MsgKey = "voice_transcribe_failed"
+	MsgVoiceEmpty                    MsgKey = "voice_empty"
 
 	MsgTTSNotEnabled MsgKey = "tts_not_enabled"
 	MsgTTSStatus     MsgKey = "tts_status"
@@ -218,11 +228,22 @@ const (
 	MsgCronNotFound     MsgKey = "cron_not_found"
 	MsgCronEnabled      MsgKey = "cron_enabled"
 	MsgCronDisabled     MsgKey = "cron_disabled"
+	MsgCronMuted        MsgKey = "cron_muted"
+	MsgCronUnmuted      MsgKey = "cron_unmuted"
+	MsgCronCardHint     MsgKey = "cron_card_hint"
+	MsgCronNextShort    MsgKey = "cron_next_short"
+	MsgCronLastShort    MsgKey = "cron_last_short"
+	MsgCronBtnEnable    MsgKey = "cron_btn_enable"
+	MsgCronBtnDisable   MsgKey = "cron_btn_disable"
+	MsgCronBtnMute      MsgKey = "cron_btn_mute"
+	MsgCronBtnUnmute    MsgKey = "cron_btn_unmute"
+	MsgCronBtnDelete    MsgKey = "cron_btn_delete"
 
 	MsgStatusTitle MsgKey = "status_title"
 
 	MsgModelCurrent          MsgKey = "model_current"
 	MsgModelChanged          MsgKey = "model_changed"
+	MsgModelChangeFailed     MsgKey = "model_change_failed"
 	MsgModelNotSupported     MsgKey = "model_not_supported"
 	MsgReasoningCurrent      MsgKey = "reasoning_current"
 	MsgReasoningChanged      MsgKey = "reasoning_changed"
@@ -249,8 +270,9 @@ const (
 	MsgStatusCron       MsgKey = "status_cron"
 	MsgStatusQuiet      MsgKey = "status_quiet"
 	MsgStatusSessionKey MsgKey = "status_session_key"
-	MsgQuietOnShort  MsgKey = "quiet_on_short"
-	MsgQuietOffShort MsgKey = "quiet_off_short"
+	MsgStatusUserID     MsgKey = "status_user_id"
+	MsgQuietOnShort     MsgKey = "quiet_on_short"
+	MsgQuietOffShort    MsgKey = "quiet_off_short"
 
 	MsgModelDefault               MsgKey = "model_default"
 	MsgModelListTitle             MsgKey = "model_list_title"
@@ -356,6 +378,12 @@ const (
 	MsgUpgradeSuccess     MsgKey = "upgrade_success"
 	MsgUpgradeDevBuild    MsgKey = "upgrade_dev_build"
 
+	MsgWebNotSupported  MsgKey = "web_not_supported"
+	MsgWebNotEnabled    MsgKey = "web_not_enabled"
+	MsgWebSetupSuccess  MsgKey = "web_setup_success"
+	MsgWebNeedRestart   MsgKey = "web_need_restart"
+	MsgWebStatus        MsgKey = "web_status"
+
 	MsgAliasEmpty      MsgKey = "alias_empty"
 	MsgAliasListHeader MsgKey = "alias_list_header"
 	MsgAliasAdded      MsgKey = "alias_added"
@@ -393,6 +421,14 @@ const (
 	MsgCommandDisabled   MsgKey = "command_disabled"
 	MsgAdminRequired     MsgKey = "admin_required"
 	MsgRateLimited       MsgKey = "rate_limited"
+	MsgBtwSent           MsgKey = "btw_sent"
+	MsgBtwSendFailed     MsgKey = "btw_send_failed"
+
+	MsgWhoamiTitle     MsgKey = "whoami_title"
+	MsgWhoamiCardTitle MsgKey = "whoami_card_title"
+	MsgWhoamiName      MsgKey = "whoami_name"
+	MsgWhoamiPlatform  MsgKey = "whoami_platform"
+	MsgWhoamiUsage     MsgKey = "whoami_usage"
 
 	MsgRelayNoBinding     MsgKey = "relay_no_binding"
 	MsgRelayBound         MsgKey = "relay_bound"
@@ -452,28 +488,54 @@ const (
 	MsgBuiltinCmdShell     MsgKey = "shell"
 	MsgBuiltinCmdDir       MsgKey = "dir"
 
-	MsgDirChanged      MsgKey = "dir_changed"
-	MsgDirCurrent      MsgKey = "dir_current"
-	MsgDirUsage        MsgKey = "dir_usage"
-	MsgDirNotSupported MsgKey = "dir_not_supported"
-	MsgDirInvalidPath  MsgKey = "dir_invalid_path"
+	MsgDirChanged          MsgKey = "dir_changed"
+	MsgDirCurrent          MsgKey = "dir_current"
+	MsgDirReset            MsgKey = "dir_reset"
+	MsgDirUsage            MsgKey = "dir_usage"
+	MsgDirNotSupported     MsgKey = "dir_not_supported"
+	MsgDirInvalidPath      MsgKey = "dir_invalid_path"
+	MsgDirHistoryTitle     MsgKey = "dir_history_title"
+	MsgDirHistoryHint      MsgKey = "dir_history_hint"
+	MsgDirInvalidIndex     MsgKey = "dir_invalid_index"
+	MsgDirNoHistory        MsgKey = "dir_no_history"
+	MsgDirNoPrevious       MsgKey = "dir_no_previous"
+	MsgDirCardTitle        MsgKey = "dir_card_title"
+	MsgDirCardPageHint     MsgKey = "dir_card_page_hint"
+	MsgDirCardEmptyHistory MsgKey = "dir_card_empty_history"
+	MsgDirCardReset        MsgKey = "dir_card_reset"
+	MsgDirCardPrev         MsgKey = "dir_card_prev"
 
 	// Multi-workspace messages
-	MsgWsNotEnabled        MsgKey = "ws_not_enabled"
-	MsgWsNoBinding         MsgKey = "ws_no_binding"
-	MsgWsInfo              MsgKey = "ws_info"
-	MsgWsInitUsage         MsgKey = "ws_init_usage"
-	MsgWsBindUsage         MsgKey = "ws_bind_usage"
-	MsgWsBindSuccess       MsgKey = "ws_bind_success"
-	MsgWsBindNotFound      MsgKey = "ws_bind_not_found"
-	MsgWsUnbindSuccess     MsgKey = "ws_unbind_success"
-	MsgWsListEmpty         MsgKey = "ws_list_empty"
-	MsgWsListTitle         MsgKey = "ws_list_title"
-	MsgWsNotFoundHint      MsgKey = "ws_not_found_hint"
-	MsgWsResolutionError   MsgKey = "ws_resolution_error"
-	MsgWsCloneProgress     MsgKey = "ws_clone_progress"
-	MsgWsCloneSuccess      MsgKey = "ws_clone_success"
-	MsgWsCloneFailed       MsgKey = "ws_clone_failed"
+	MsgWsNotEnabled            MsgKey = "ws_not_enabled"
+	MsgWsNoBinding             MsgKey = "ws_no_binding"
+	MsgWsInfo                  MsgKey = "ws_info"
+	MsgWsInfoShared            MsgKey = "ws_info_shared"
+	MsgWsUsage                 MsgKey = "ws_usage"
+	MsgWsInitUsage             MsgKey = "ws_init_usage"
+	MsgWsBindUsage             MsgKey = "ws_bind_usage"
+	MsgWsBindSuccess           MsgKey = "ws_bind_success"
+	MsgWsBindNotFound          MsgKey = "ws_bind_not_found"
+	MsgWsRouteUsage            MsgKey = "ws_route_usage"
+	MsgWsRouteSuccess          MsgKey = "ws_route_success"
+	MsgWsRouteAbsoluteRequired MsgKey = "ws_route_absolute_required"
+	MsgWsRouteNotFound         MsgKey = "ws_route_not_found"
+	MsgWsRouteNotDirectory     MsgKey = "ws_route_not_directory"
+	MsgWsUnbindSuccess         MsgKey = "ws_unbind_success"
+	MsgWsListEmpty             MsgKey = "ws_list_empty"
+	MsgWsListTitle             MsgKey = "ws_list_title"
+	MsgWsSharedNoBinding       MsgKey = "ws_shared_no_binding"
+	MsgWsSharedUsage           MsgKey = "ws_shared_usage"
+	MsgWsSharedBindSuccess     MsgKey = "ws_shared_bind_success"
+	MsgWsSharedRouteSuccess    MsgKey = "ws_shared_route_success"
+	MsgWsSharedUnbindSuccess   MsgKey = "ws_shared_unbind_success"
+	MsgWsSharedListEmpty       MsgKey = "ws_shared_list_empty"
+	MsgWsSharedListTitle       MsgKey = "ws_shared_list_title"
+	MsgWsSharedOnlyHint        MsgKey = "ws_shared_only_hint"
+	MsgWsNotFoundHint          MsgKey = "ws_not_found_hint"
+	MsgWsResolutionError       MsgKey = "ws_resolution_error"
+	MsgWsCloneProgress         MsgKey = "ws_clone_progress"
+	MsgWsCloneSuccess          MsgKey = "ws_clone_success"
+	MsgWsCloneFailed           MsgKey = "ws_clone_failed"
 )
 
 var messages = map[MsgKey]map[Language]string{
@@ -495,6 +557,48 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "🔧 **ツール #%d: %s**\n---\n%s",
 		LangSpanish:            "🔧 **Herramienta #%d: %s**\n---\n%s",
 	},
+	MsgToolResult: {
+		LangEnglish:            "📤 **%s**\n---\n%s",
+		LangChinese:            "📤 **%s**\n---\n%s",
+		LangTraditionalChinese: "📤 **%s**\n---\n%s",
+		LangJapanese:           "📤 **%s**\n---\n%s",
+		LangSpanish:            "📤 **%s**\n---\n%s",
+	},
+	MsgToolResultFmtStatus: {
+		LangEnglish:            "Status",
+		LangChinese:            "状态",
+		LangTraditionalChinese: "狀態",
+		LangJapanese:           "ステータス",
+		LangSpanish:            "Estado",
+	},
+	MsgToolResultFmtExit: {
+		LangEnglish:            "Exit",
+		LangChinese:            "退出码",
+		LangTraditionalChinese: "結束代碼",
+		LangJapanese:           "終了コード",
+		LangSpanish:            "Salida",
+	},
+	MsgToolResultFmtNoOutput: {
+		LangEnglish:            "No output",
+		LangChinese:            "无输出",
+		LangTraditionalChinese: "無輸出",
+		LangJapanese:           "出力なし",
+		LangSpanish:            "Sin salida",
+	},
+	MsgToolResultFmtOk: {
+		LangEnglish:            "ok",
+		LangChinese:            "ok",
+		LangTraditionalChinese: "ok",
+		LangJapanese:           "ok",
+		LangSpanish:            "ok",
+	},
+	MsgToolResultFmtFailed: {
+		LangEnglish:            "failed",
+		LangChinese:            "failed",
+		LangTraditionalChinese: "failed",
+		LangJapanese:           "failed",
+		LangSpanish:            "fallido",
+	},
 	MsgExecutionStopped: {
 		LangEnglish:            "⏹ Execution stopped.",
 		LangChinese:            "⏹ 执行已停止。",
@@ -510,11 +614,18 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "No hay ejecución en progreso.",
 	},
 	MsgPreviousProcessing: {
-		LangEnglish:            "⏳ Previous request still processing, please wait...",
-		LangChinese:            "⏳ 上一个请求仍在处理中，请稍候...",
-		LangTraditionalChinese: "⏳ 上一個請求仍在處理中，請稍候...",
-		LangJapanese:           "⏳ 前のリクエストを処理中です。お待ちください...",
-		LangSpanish:            "⏳ La solicitud anterior aún se está procesando, por favor espere...",
+		LangEnglish:            "⏳ Previous request still processing. Use `/btw <message>` to add context to the current turn.",
+		LangChinese:            "⏳ 上一个请求仍在处理中。使用 `/btw <消息>` 可向当前轮次追加上下文。",
+		LangTraditionalChinese: "⏳ 上一個請求仍在處理中。使用 `/btw <訊息>` 可向當前輪次追加上下文。",
+		LangJapanese:           "⏳ 前のリクエストを処理中です。`/btw <メッセージ>` で現在のターンにコンテキストを追加できます。",
+		LangSpanish:            "⏳ La solicitud anterior aún se está procesando. Use `/btw <mensaje>` para agregar contexto al turno actual.",
+	},
+	MsgMessageQueued: {
+		LangEnglish:            "📬 Message received — will process after the current task finishes.",
+		LangChinese:            "📬 消息已收到，将在当前任务完成后处理。",
+		LangTraditionalChinese: "📬 訊息已收到，將在目前任務完成後處理。",
+		LangJapanese:           "📬 メッセージを受信しました。現在のタスク完了後に処理します。",
+		LangSpanish:            "📬 Mensaje recibido — se procesará después de que termine la tarea actual.",
 	},
 	MsgNoToolsAllowed: {
 		LangEnglish:            "No tools pre-allowed.\nUsage: `/allow <tool_name>`\nExample: `/allow Bash`",
@@ -564,6 +675,20 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "❌ 錯誤: %v",
 		LangJapanese:           "❌ エラー: %v",
 		LangSpanish:            "❌ Error: %v",
+	},
+	MsgFailedToStartAgentSession: {
+		LangEnglish:            "❌ Error: failed to start agent session",
+		LangChinese:            "❌ 错误: 启动 Agent 会话失败",
+		LangTraditionalChinese: "❌ 錯誤: 啟動 Agent 會話失敗",
+		LangJapanese:           "❌ エラー: Agentセッションの起動に失敗しました",
+		LangSpanish:            "❌ Error: error al iniciar la sesión del agente",
+	},
+	MsgFailedToDeleteSession: {
+		LangEnglish:            "❌ %s: %v",
+		LangChinese:            "❌ %s: %v",
+		LangTraditionalChinese: "❌ %s: %v",
+		LangJapanese:           "❌ %s: %v",
+		LangSpanish:            "❌ %s: %v",
 	},
 	MsgEmptyResponse: {
 		LangEnglish:            "(empty response)",
@@ -704,7 +829,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/provider [list|add|remove|switch|clear]\n  Manage API providers\n\n" +
 			"/memory [add|global|global add]\n  View/edit agent memory files\n\n" +
 			"/allow <tool>\n  Pre-allow a tool (next session)\n\n" +
-			"/model [name]\n  View/switch model\n\n" +
+			"/model [switch <name>]\n  View/switch model\n\n" +
 			"/reasoning [level]\n  View/switch reasoning effort\n\n" +
 			"/mode [name]\n  View/switch permission mode\n\n" +
 			"/lang [en|zh|zh-TW|ja|es|auto]\n  View/switch language\n\n" +
@@ -712,7 +837,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/compress\n  Compress conversation context\n\n" +
 			"/tts [always|voice_only]\n  View/switch text-to-speech mode\n\n" +
 			"/shell <command>\n  Run a shell command and return the output\n\n" +
-			"/dir [path]\n  Show or switch agent working directory\n\n" +
+			"/dir [path|reset]\n  Show, switch, or reset agent working directory\n\n" +
 			"/stop\n  Stop current execution\n\n" +
 			"/cron [add|list|del|enable|disable]\n  Manage scheduled tasks\n\n" +
 			"/heartbeat [status|pause|resume|run|interval]\n  Manage heartbeat\n\n" +
@@ -728,6 +853,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/restart\n  Restart cc-connect service\n\n" +
 			"/status\n  Show system status\n\n" +
 			"/version\n  Show cc-connect version\n\n" +
+			"/whoami\n  Show your User ID (for allow_from / admin_from)\n\n" +
 			"/help\n  Show this help\n\n" +
 			"Tip: Commands support prefix matching, e.g. `/pro l` = `/provider list`, `/sw 2` = `/switch 2`.\n\n" +
 			"Custom commands: define via `/commands add` or `[[commands]]` in config.toml.\n\n" +
@@ -746,7 +872,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/provider [list|add|remove|switch|clear]\n  管理 API Provider\n\n" +
 			"/memory [add|global|global add]\n  查看/编辑 Agent 记忆文件\n\n" +
 			"/allow <工具名>\n  预授权工具（下次会话生效）\n\n" +
-			"/model [名称]\n  查看/切换模型\n\n" +
+			"/model [switch <名称>]\n  查看/切换模型\n\n" +
 			"/reasoning [级别]\n  查看/切换推理强度\n\n" +
 			"/mode [名称]\n  查看/切换权限模式\n\n" +
 			"/lang [en|zh|zh-TW|ja|es|auto]\n  查看/切换语言\n\n" +
@@ -754,7 +880,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/compress\n  压缩会话上下文\n\n" +
 			"/tts [always|voice_only]\n  查看/切换语音合成模式\n\n" +
 			"/shell <命令>\n  执行 Shell 命令并返回结果\n\n" +
-			"/dir [路径]\n  查看或切换 Agent 工作目录\n\n" +
+			"/dir [路径|reset]\n  查看、切换或重置 Agent 工作目录\n\n" +
 			"/stop\n  停止当前执行\n\n" +
 			"/cron [add|list|del|enable|disable]\n  管理定时任务\n\n" +
 			"/heartbeat [status|pause|resume|run|interval]\n  管理心跳\n\n" +
@@ -770,6 +896,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/restart\n  重启 cc-connect 服务\n\n" +
 			"/status\n  查看系统状态\n\n" +
 			"/version\n  查看 cc-connect 版本\n\n" +
+			"/whoami\n  查看你的 User ID（用于 allow_from / admin_from 配置）\n\n" +
 			"/help\n  显示此帮助\n\n" +
 			"提示：命令支持前缀匹配，如 `/pro l` = `/provider list`，`/sw 2` = `/switch 2`。\n\n" +
 			"自定义命令：通过 `/commands add` 添加，或在 config.toml 中配置 `[[commands]]`。\n\n" +
@@ -788,7 +915,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/provider [list|add|remove|switch|clear]\n  管理 API Provider\n\n" +
 			"/memory [add|global|global add]\n  查看/編輯 Agent 記憶檔案\n\n" +
 			"/allow <工具名>\n  預授權工具（下次會話生效）\n\n" +
-			"/model [名稱]\n  查看/切換模型\n\n" +
+			"/model [switch <名稱>]\n  查看/切換模型\n\n" +
 			"/reasoning [級別]\n  查看/切換推理強度\n\n" +
 			"/mode [名稱]\n  查看/切換權限模式\n\n" +
 			"/lang [en|zh|zh-TW|ja|es|auto]\n  查看/切換語言\n\n" +
@@ -796,7 +923,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/compress\n  壓縮會話上下文\n\n" +
 			"/tts [always|voice_only]\n  查看/切換語音合成模式\n\n" +
 			"/shell <命令>\n  執行 Shell 命令並返回結果\n\n" +
-			"/dir [路徑]\n  查看或切換 Agent 工作目錄\n\n" +
+			"/dir [路徑|reset]\n  查看、切換或重置 Agent 工作目錄\n\n" +
 			"/stop\n  停止當前執行\n\n" +
 			"/cron [add|list|del|enable|disable]\n  管理定時任務\n\n" +
 			"/heartbeat [status|pause|resume|run|interval]\n  管理心跳\n\n" +
@@ -812,6 +939,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/restart\n  重啟 cc-connect 服務\n\n" +
 			"/status\n  查看系統狀態\n\n" +
 			"/version\n  查看 cc-connect 版本\n\n" +
+			"/whoami\n  查看你的 User ID（用於 allow_from / admin_from 設定）\n\n" +
 			"/help\n  顯示此說明\n\n" +
 			"提示：命令支持前綴匹配，如 `/pro l` = `/provider list`，`/sw 2` = `/switch 2`。\n\n" +
 			"自訂命令：透過 `/commands add` 新增，或在 config.toml 中配置 `[[commands]]`。\n\n" +
@@ -829,7 +957,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/provider [list|add|remove|switch|clear]\n  API プロバイダ管理\n\n" +
 			"/memory [add|global|global add]\n  エージェントメモリの表示/編集\n\n" +
 			"/allow <ツール名>\n  ツールを事前許可（次のセッションで有効）\n\n" +
-			"/model [名前]\n  モデルの表示/切り替え\n\n" +
+			"/model [switch <名前>]\n  モデルの表示/切り替え\n\n" +
 			"/reasoning [レベル]\n  推論レベルの表示/切り替え\n\n" +
 			"/mode [名前]\n  権限モードの表示/切り替え\n\n" +
 			"/lang [en|zh|zh-TW|ja|es|auto]\n  言語の表示/切り替え\n\n" +
@@ -837,7 +965,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/compress\n  会話コンテキストを圧縮\n\n" +
 			"/tts [always|voice_only]\n  音声合成モードの表示/切り替え\n\n" +
 			"/shell <コマンド>\n  シェルコマンドを実行して結果を返す\n\n" +
-			"/dir [パス]\n  エージェントの作業ディレクトリを表示/切り替え\n\n" +
+			"/dir [パス|reset]\n  エージェントの作業ディレクトリを表示/切り替え/リセット\n\n" +
 			"/stop\n  現在の実行を停止\n\n" +
 			"/cron [add|list|del|enable|disable]\n  スケジュールタスク管理\n\n" +
 			"/heartbeat [status|pause|resume|run|interval]\n  ハートビート管理\n\n" +
@@ -853,6 +981,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/restart\n  cc-connect サービスを再起動\n\n" +
 			"/status\n  システム状態を表示\n\n" +
 			"/version\n  cc-connect のバージョンを表示\n\n" +
+			"/whoami\n  あなたの User ID を表示（allow_from / admin_from 設定用）\n\n" +
 			"/help\n  このヘルプを表示\n\n" +
 			"ヒント：コマンドはプレフィックスマッチに対応しています。例: `/pro l` = `/provider list`、`/sw 2` = `/switch 2`。\n\n" +
 			"カスタムコマンド: `/commands add` または config.toml の `[[commands]]` で定義。\n\n" +
@@ -870,7 +999,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/provider [list|add|remove|switch|clear]\n  Gestionar proveedores API\n\n" +
 			"/memory [add|global|global add]\n  Ver/editar archivos de memoria del agente\n\n" +
 			"/allow <herramienta>\n  Pre-autorizar herramienta (próxima sesión)\n\n" +
-			"/model [nombre]\n  Ver/cambiar modelo\n\n" +
+			"/model [switch <nombre>]\n  Ver/cambiar modelo\n\n" +
 			"/reasoning [nivel]\n  Ver/cambiar nivel de razonamiento\n\n" +
 			"/mode [nombre]\n  Ver/cambiar modo de permisos\n\n" +
 			"/lang [en|zh|zh-TW|ja|es|auto]\n  Ver/cambiar idioma\n\n" +
@@ -878,7 +1007,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/compress\n  Comprimir contexto de conversación\n\n" +
 			"/tts [always|voice_only]\n  Ver/cambiar modo de síntesis de voz\n\n" +
 			"/shell <comando>\n  Ejecutar un comando shell y devolver la salida\n\n" +
-			"/dir [ruta]\n  Ver o cambiar el directorio de trabajo del agente\n\n" +
+			"/dir [ruta|reset]\n  Ver, cambiar o restablecer el directorio de trabajo del agente\n\n" +
 			"/stop\n  Detener ejecución actual\n\n" +
 			"/cron [add|list|del|enable|disable]\n  Gestionar tareas programadas\n\n" +
 			"/heartbeat [status|pause|resume|run|interval]\n  Gestionar heartbeat\n\n" +
@@ -894,6 +1023,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/restart\n  Reiniciar el servicio cc-connect\n\n" +
 			"/status\n  Mostrar estado del sistema\n\n" +
 			"/version\n  Mostrar versión de cc-connect\n\n" +
+			"/whoami\n  Mostrar tu User ID (para allow_from / admin_from)\n\n" +
 			"/help\n  Mostrar esta ayuda\n\n" +
 			"Consejo: Los comandos admiten coincidencia por prefijo, ej. `/pro l` = `/provider list`, `/sw 2` = `/switch 2`.\n\n" +
 			"Comandos personalizados: use `/commands add` o defina `[[commands]]` en config.toml.\n\n" +
@@ -957,7 +1087,7 @@ var messages = map[MsgKey]map[Language]string{
 	},
 	MsgHelpAgentSection: {
 		LangEnglish: "**Agent Configuration**\n" +
-			"/model [name] — View/switch model\n" +
+			"/model [switch <name>] — View/switch model\n" +
 			"/mode [name] — View/switch permission mode\n" +
 			"/provider [list|add|...] — Manage API providers\n" +
 			"/memory [add|global|...] — View/edit memory files\n" +
@@ -965,7 +1095,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/lang [en|zh|...] — View/switch language\n" +
 			"/quiet [global] — Toggle progress messages",
 		LangChinese: "**Agent 配置**\n" +
-			"/model [名称] — 查看/切换模型\n" +
+			"/model [switch <名称>] — 查看/切换模型\n" +
 			"/mode [名称] — 查看/切换权限模式\n" +
 			"/provider [list|add|...] — 管理 API Provider\n" +
 			"/memory [add|global|...] — 查看/编辑记忆文件\n" +
@@ -973,7 +1103,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/lang [en|zh|...] — 查看/切换语言\n" +
 			"/quiet [global] — 开关进度消息",
 		LangTraditionalChinese: "**Agent 配置**\n" +
-			"/model [名稱] — 查看/切換模型\n" +
+			"/model [switch <名稱>] — 查看/切換模型\n" +
 			"/mode [名稱] — 查看/切換權限模式\n" +
 			"/provider [list|add|...] — 管理 API Provider\n" +
 			"/memory [add|global|...] — 查看/編輯記憶檔案\n" +
@@ -981,7 +1111,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/lang [en|zh|...] — 查看/切換語言\n" +
 			"/quiet [global] — 開關進度訊息",
 		LangJapanese: "**エージェント設定**\n" +
-			"/model [名前] — モデルの表示/切り替え\n" +
+			"/model [switch <名前>] — モデルの表示/切り替え\n" +
 			"/mode [名前] — 権限モードの表示/切り替え\n" +
 			"/provider [list|add|...] — API プロバイダ管理\n" +
 			"/memory [add|global|...] — メモリの表示/編集\n" +
@@ -989,7 +1119,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/lang [en|zh|...] — 言語の表示/切り替え\n" +
 			"/quiet [global] — 進捗メッセージの表示切替",
 		LangSpanish: "**Configuración del agente**\n" +
-			"/model [nombre] — Ver/cambiar modelo\n" +
+			"/model [switch <nombre>] — Ver/cambiar modelo\n" +
 			"/mode [nombre] — Ver/cambiar modo de permisos\n" +
 			"/provider [list|add|...] — Gestionar proveedores\n" +
 			"/memory [add|global|...] — Ver/editar memoria\n" +
@@ -1000,7 +1130,7 @@ var messages = map[MsgKey]map[Language]string{
 	MsgHelpToolsSection: {
 		LangEnglish: "**Tools & Automation**\n" +
 			"/shell <command> — Run a shell command\n" +
-			"/dir [path] — Show or switch work directory\n" +
+			"/dir [path|reset] — Show, switch, or reset work directory\n" +
 			"/cron [add|list|del|...] — Scheduled tasks\n" +
 			"/commands [add|del] — Custom commands\n" +
 			"/alias [add|del] — Command aliases\n" +
@@ -1009,7 +1139,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/stop — Stop current execution",
 		LangChinese: "**工具与自动化**\n" +
 			"/shell <命令> — 执行 Shell 命令\n" +
-			"/dir [路径] — 查看或切换工作目录\n" +
+			"/dir [路径|reset] — 查看、切换或重置工作目录\n" +
 			"/cron [add|list|del|...] — 定时任务\n" +
 			"/commands [add|del] — 自定义命令\n" +
 			"/alias [add|del] — 命令别名\n" +
@@ -1018,7 +1148,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/stop — 停止当前执行",
 		LangTraditionalChinese: "**工具與自動化**\n" +
 			"/shell <命令> — 執行 Shell 命令\n" +
-			"/dir [路徑] — 查看或切換工作目錄\n" +
+			"/dir [路徑|reset] — 查看、切換或重置工作目錄\n" +
 			"/cron [add|list|del|...] — 定時任務\n" +
 			"/commands [add|del] — 自訂命令\n" +
 			"/alias [add|del] — 命令別名\n" +
@@ -1027,7 +1157,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/stop — 停止當前執行",
 		LangJapanese: "**ツール・自動化**\n" +
 			"/shell <コマンド> — シェルコマンド実行\n" +
-			"/dir [パス] — 作業ディレクトリの表示/切り替え\n" +
+			"/dir [パス|reset] — 作業ディレクトリの表示/切り替え/リセット\n" +
 			"/cron [add|list|del|...] — スケジュールタスク\n" +
 			"/commands [add|del] — カスタムコマンド\n" +
 			"/alias [add|del] — コマンドエイリアス\n" +
@@ -1036,7 +1166,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/stop — 現在の実行を停止",
 		LangSpanish: "**Herramientas y automatización**\n" +
 			"/shell <comando> — Ejecutar comando shell\n" +
-			"/dir [ruta] — Ver o cambiar directorio de trabajo\n" +
+			"/dir [ruta|reset] — Ver, cambiar o restablecer directorio de trabajo\n" +
 			"/cron [add|list|del|...] — Tareas programadas\n" +
 			"/commands [add|del] — Comandos personalizados\n" +
 			"/alias [add|del] — Alias de comandos\n" +
@@ -1049,6 +1179,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/config [get|set|reload] — Runtime configuration\n" +
 			"/doctor — System diagnostics\n" +
 			"/usage — Account/model quota usage\n" +
+			"/whoami — Show your User ID\n" +
 			"/upgrade — Check for updates\n" +
 			"/restart — Restart service\n" +
 			"/status — System status\n" +
@@ -1057,6 +1188,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/config [get|set|reload] — 运行时配置\n" +
 			"/doctor — 系统诊断\n" +
 			"/usage — 账号/模型限额\n" +
+			"/whoami — 查看你的 User ID\n" +
 			"/upgrade — 检查更新\n" +
 			"/restart — 重启服务\n" +
 			"/status — 系统状态\n" +
@@ -1065,6 +1197,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/config [get|set|reload] — 執行階段配置\n" +
 			"/doctor — 系統診斷\n" +
 			"/usage — 帳號/模型限額\n" +
+			"/whoami — 查看你的 User ID\n" +
 			"/upgrade — 檢查更新\n" +
 			"/restart — 重啟服務\n" +
 			"/status — 系統狀態\n" +
@@ -1073,6 +1206,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/config [get|set|reload] — ランタイム設定\n" +
 			"/doctor — システム診断\n" +
 			"/usage — アカウント/モデル使用量\n" +
+			"/whoami — User ID を表示\n" +
 			"/upgrade — アップデート確認\n" +
 			"/restart — サービス再起動\n" +
 			"/status — システム状態\n" +
@@ -1081,6 +1215,7 @@ var messages = map[MsgKey]map[Language]string{
 			"/config [get|set|reload] — Configuración\n" +
 			"/doctor — Diagnósticos del sistema\n" +
 			"/usage — Uso de cuota de cuenta/modelo\n" +
+			"/whoami — Mostrar tu User ID\n" +
 			"/upgrade — Buscar actualizaciones\n" +
 			"/restart — Reiniciar servicio\n" +
 			"/status — Estado del sistema\n" +
@@ -1290,6 +1425,13 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "🎙 音声メッセージは有効になっていません。config.toml で `[speech]` を設定してください。",
 		LangSpanish:            "🎙 Los mensajes de voz no están habilitados. Configure `[speech]` en config.toml.",
 	},
+	MsgVoiceUsingPlatformRecognition: {
+		LangEnglish:            "⚠️ Voice transcription not configured, using %s built-in recognition",
+		LangChinese:            "⚠️ 未配置语音转录，使用 %s 内置语音识别",
+		LangTraditionalChinese: "⚠️ 未配置語音轉錄，使用 %s 內置語音識別",
+		LangJapanese:           "⚠️ 音声転写が設定されていないため、%s の組み込み認識を使用",
+		LangSpanish:            "⚠️ Transcripción de voz no configurada, usando reconocimiento integrado de %s",
+	},
 	MsgVoiceNoFFmpeg: {
 		LangEnglish:            "🎙 Voice message requires `ffmpeg` for format conversion. Please install ffmpeg.",
 		LangChinese:            "🎙 语音消息需要 `ffmpeg` 进行格式转换，请安装 ffmpeg。",
@@ -1457,11 +1599,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "El programador de tareas no está disponible.",
 	},
 	MsgCronUsage: {
-		LangEnglish:            "Usage:\n/cron add <min> <hour> <day> <month> <weekday> <prompt>\n/cron list\n/cron del <id>\n/cron enable <id>\n/cron disable <id>\n/cron setup — write cron instructions to agent memory file",
-		LangChinese:            "用法：\n/cron add <分> <时> <日> <月> <周> <任务描述>\n/cron list\n/cron del <id>\n/cron enable <id>\n/cron disable <id>\n/cron setup — 将定时任务指令写入 agent 记忆文件",
-		LangTraditionalChinese: "用法：\n/cron add <分> <時> <日> <月> <週> <任務描述>\n/cron list\n/cron del <id>\n/cron enable <id>\n/cron disable <id>\n/cron setup — 將定時任務指令寫入 agent 記憶檔案",
-		LangJapanese:           "使い方:\n/cron add <分> <時> <日> <月> <曜日> <タスク内容>\n/cron list\n/cron del <id>\n/cron enable <id>\n/cron disable <id>\n/cron setup — cronの指示をエージェントのメモリファイルに書き込む",
-		LangSpanish:            "Uso:\n/cron add <min> <hora> <día> <mes> <día_semana> <tarea>\n/cron list\n/cron del <id>\n/cron enable <id>\n/cron disable <id>\n/cron setup — escribir instrucciones de cron en el archivo de memoria del agente",
+		LangEnglish:            "Usage:\n/cron add <min> <hour> <day> <month> <weekday> <prompt>\n/cron list\n/cron del <id>\n/cron enable <id> · /cron disable <id>\n/cron mute <id> · /cron unmute <id>\n/cron setup — write cc-connect instructions to agent memory file",
+		LangChinese:            "用法：\n/cron add <分> <时> <日> <月> <周> <任务描述>\n/cron list\n/cron del <id>\n/cron enable <id> · /cron disable <id>\n/cron mute <id> · /cron unmute <id> 静音/取消静音\n/cron setup — 将 cc-connect 指令写入 agent 记忆文件",
+		LangTraditionalChinese: "用法：\n/cron add <分> <時> <日> <月> <週> <任務描述>\n/cron list\n/cron del <id>\n/cron enable <id> · /cron disable <id>\n/cron mute <id> · /cron unmute <id> 靜音/取消靜音\n/cron setup — 將 cc-connect 指令寫入 agent 記憶檔案",
+		LangJapanese:           "使い方:\n/cron add <分> <時> <日> <月> <曜日> <タスク内容>\n/cron list\n/cron del <id>\n/cron enable <id> · /cron disable <id>\n/cron mute <id> · /cron unmute <id> ミュート/解除\n/cron setup — cc-connect の指示をエージェントのメモリファイルに書き込む",
+		LangSpanish:            "Uso:\n/cron add <min> <hora> <día> <mes> <día_semana> <tarea>\n/cron list\n/cron del <id>\n/cron enable <id> · /cron disable <id>\n/cron mute <id> · /cron unmute <id>\n/cron setup — escribir las instrucciones de cc-connect en el archivo de memoria del agente",
 	},
 	MsgCronAddUsage: {
 		LangEnglish:            "Usage: /cron add <min> <hour> <day> <month> <weekday> <prompt>\nExample: /cron add 0 6 * * * Collect GitHub trending data and send me a summary",
@@ -1506,11 +1648,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "⏰ Tareas programadas (%d)",
 	},
 	MsgCronListFooter: {
-		LangEnglish:            "`/cron del <id>` to remove · `/cron enable/disable <id>` to toggle",
-		LangChinese:            "`/cron del <id>` 删除 · `/cron enable/disable <id>` 启停",
-		LangTraditionalChinese: "`/cron del <id>` 刪除 · `/cron enable/disable <id>` 啟停",
-		LangJapanese:           "`/cron del <id>` で削除 · `/cron enable/disable <id>` で切替",
-		LangSpanish:            "`/cron del <id>` para eliminar · `/cron enable/disable <id>` para activar/desactivar",
+		LangEnglish:            "`/cron del <id>` remove · `/cron enable/disable <id>` toggle · `/cron mute/unmute <id>` mute",
+		LangChinese:            "`/cron del <id>` 删除 · `/cron enable/disable <id>` 启停 · `/cron mute/unmute <id>` 静音",
+		LangTraditionalChinese: "`/cron del <id>` 刪除 · `/cron enable/disable <id>` 啟停 · `/cron mute/unmute <id>` 靜音",
+		LangJapanese:           "`/cron del <id>` 削除 · `/cron enable/disable <id>` 切替 · `/cron mute/unmute <id>` ミュート",
+		LangSpanish:            "`/cron del <id>` eliminar · `/cron enable/disable <id>` activar/desactivar · `/cron mute/unmute <id>` silenciar",
 	},
 	MsgCronDelUsage: {
 		LangEnglish:            "Usage: /cron del <id>",
@@ -1547,6 +1689,76 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "⏸ スケジュールタスク `%s` を無効にしました。",
 		LangSpanish:            "⏸ Tarea programada `%s` deshabilitada.",
 	},
+	MsgCronMuted: {
+		LangEnglish:            "🔇 Cron job `%s` muted (all messages suppressed).",
+		LangChinese:            "🔇 定时任务 `%s` 已静音（所有消息均不发送）。",
+		LangTraditionalChinese: "🔇 定時任務 `%s` 已靜音（所有訊息均不發送）。",
+		LangJapanese:           "🔇 スケジュールタスク `%s` をミュートしました（全メッセージ抑制）。",
+		LangSpanish:            "🔇 Tarea programada `%s` silenciada (todos los mensajes suprimidos).",
+	},
+	MsgCronUnmuted: {
+		LangEnglish:            "🔔 Cron job `%s` unmuted.",
+		LangChinese:            "🔔 定时任务 `%s` 已取消静音。",
+		LangTraditionalChinese: "🔔 定時任務 `%s` 已取消靜音。",
+		LangJapanese:           "🔔 スケジュールタスク `%s` のミュートを解除しました。",
+		LangSpanish:            "🔔 Tarea programada `%s` reactivada.",
+	},
+	MsgCronCardHint: {
+		LangEnglish:            "💡 `/cron add` · `/cron del <id>` · `/cron enable/disable <id>` · `/cron mute/unmute <id>`",
+		LangChinese:            "💡 `/cron add` 添加 · `/cron del <id>` 删除 · `/cron enable/disable <id>` 启停 · `/cron mute/unmute <id>` 静音",
+		LangTraditionalChinese: "💡 `/cron add` 新增 · `/cron del <id>` 刪除 · `/cron enable/disable <id>` 啟停 · `/cron mute/unmute <id>` 靜音",
+		LangJapanese:           "💡 `/cron add` 追加 · `/cron del <id>` 削除 · `/cron enable/disable <id>` 切替 · `/cron mute/unmute <id>` ミュート",
+		LangSpanish:            "💡 `/cron add` · `/cron del <id>` · `/cron enable/disable <id>` · `/cron mute/unmute <id>`",
+	},
+	MsgCronBtnEnable: {
+		LangEnglish:            "Enable",
+		LangChinese:            "启用",
+		LangTraditionalChinese: "啟用",
+		LangJapanese:           "有効",
+		LangSpanish:            "Activar",
+	},
+	MsgCronBtnDisable: {
+		LangEnglish:            "Disable",
+		LangChinese:            "暂停",
+		LangTraditionalChinese: "暫停",
+		LangJapanese:           "無効",
+		LangSpanish:            "Desactivar",
+	},
+	MsgCronBtnMute: {
+		LangEnglish:            "Mute",
+		LangChinese:            "静音",
+		LangTraditionalChinese: "靜音",
+		LangJapanese:           "ミュート",
+		LangSpanish:            "Silenciar",
+	},
+	MsgCronBtnUnmute: {
+		LangEnglish:            "Unmute",
+		LangChinese:            "取消静音",
+		LangTraditionalChinese: "取消靜音",
+		LangJapanese:           "ミュート解除",
+		LangSpanish:            "Reactivar",
+	},
+	MsgCronBtnDelete: {
+		LangEnglish:            "Delete",
+		LangChinese:            "删除",
+		LangTraditionalChinese: "刪除",
+		LangJapanese:           "削除",
+		LangSpanish:            "Eliminar",
+	},
+	MsgCronNextShort: {
+		LangEnglish:            "Next",
+		LangChinese:            "下次",
+		LangTraditionalChinese: "下次",
+		LangJapanese:           "次回",
+		LangSpanish:            "Prox",
+	},
+	MsgCronLastShort: {
+		LangEnglish:            "Last",
+		LangChinese:            "上次",
+		LangTraditionalChinese: "上次",
+		LangJapanese:           "前回",
+		LangSpanish:            "Últ",
+	},
 	MsgStatusTitle: {
 		LangEnglish: "cc-connect Status\n\n" +
 			"Project: %s\n" +
@@ -1554,35 +1766,35 @@ var messages = map[MsgKey]map[Language]string{
 			"Platforms: %s\n" +
 			"Uptime: %s\n" +
 			"Language: %s\n" +
-			"%s" + "%s" + "%s" + "%s",
+			"%s" + "%s" + "%s" + "%s" + "%s",
 		LangChinese: "cc-connect 状态\n\n" +
 			"项目: %s\n" +
 			"Agent: %s\n" +
 			"平台: %s\n" +
 			"运行时间: %s\n" +
 			"语言: %s\n" +
-			"%s" + "%s" + "%s" + "%s",
+			"%s" + "%s" + "%s" + "%s" + "%s",
 		LangTraditionalChinese: "cc-connect 狀態\n\n" +
 			"項目: %s\n" +
 			"Agent: %s\n" +
 			"平台: %s\n" +
 			"運行時間: %s\n" +
 			"語言: %s\n" +
-			"%s" + "%s" + "%s" + "%s",
+			"%s" + "%s" + "%s" + "%s" + "%s",
 		LangJapanese: "cc-connect ステータス\n\n" +
 			"プロジェクト: %s\n" +
 			"エージェント: %s\n" +
 			"プラットフォーム: %s\n" +
 			"稼働時間: %s\n" +
 			"言語: %s\n" +
-			"%s" + "%s" + "%s" + "%s",
+			"%s" + "%s" + "%s" + "%s" + "%s",
 		LangSpanish: "Estado de cc-connect\n\n" +
 			"Proyecto: %s\n" +
 			"Agente: %s\n" +
 			"Plataformas: %s\n" +
 			"Tiempo activo: %s\n" +
 			"Idioma: %s\n" +
-			"%s" + "%s" + "%s" + "%s",
+			"%s" + "%s" + "%s" + "%s" + "%s",
 	},
 	MsgModelCurrent: {
 		LangEnglish:            "Current model: %s",
@@ -1597,6 +1809,13 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "模型已切換為 `%s`，新會話將使用此模型。",
 		LangJapanese:           "モデルを `%s` に切り替えました。新しいセッションで使用されます。",
 		LangSpanish:            "Modelo cambiado a `%s`. Las nuevas sesiones usarán este modelo.",
+	},
+	MsgModelChangeFailed: {
+		LangEnglish:            "❌ Failed to change model: %v",
+		LangChinese:            "❌ 切换模型失败: %v",
+		LangTraditionalChinese: "❌ 切換模型失敗: %v",
+		LangJapanese:           "❌ モデルの切り替えに失敗しました: %v",
+		LangSpanish:            "❌ Error al cambiar el modelo: %v",
 	},
 	MsgModelNotSupported: {
 		LangEnglish:            "This agent does not support model switching.",
@@ -1774,6 +1993,13 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "セッションキー: `%s`\n",
 		LangSpanish:            "Clave de sesión: `%s`\n",
 	},
+	MsgStatusUserID: {
+		LangEnglish:            "User ID: `%s`\n",
+		LangChinese:            "User ID: `%s`\n",
+		LangTraditionalChinese: "User ID: `%s`\n",
+		LangJapanese:           "ユーザーID: `%s`\n",
+		LangSpanish:            "ID de usuario: `%s`\n",
+	},
 	MsgQuietOnShort: {
 		LangEnglish:            "ON",
 		LangChinese:            "开启",
@@ -1803,11 +2029,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "Modelos disponibles:\n",
 	},
 	MsgModelUsage: {
-		LangEnglish:            "Usage: `/model <number>` or `/model <model_name>`",
-		LangChinese:            "用法: `/model <序号>` 或 `/model <模型名>`",
-		LangTraditionalChinese: "用法: `/model <序號>` 或 `/model <模型名>`",
-		LangJapanese:           "使い方: `/model <番号>` または `/model <モデル名>`",
-		LangSpanish:            "Uso: `/model <número>` o `/model <nombre_modelo>`",
+		LangEnglish:            "Usage: `/model switch <number>` or `/model switch <model_name>`",
+		LangChinese:            "用法: `/model switch <序号>` 或 `/model switch <模型名>`",
+		LangTraditionalChinese: "用法: `/model switch <序號>` 或 `/model switch <模型名>`",
+		LangJapanese:           "使い方: `/model switch <番号>` または `/model switch <モデル名>`",
+		LangSpanish:            "Uso: `/model switch <número>` o `/model switch <nombre_modelo>`",
 	},
 	MsgReasoningDefault: {
 		LangEnglish:            "Current reasoning effort: (not set, using Codex default)\n",
@@ -1831,11 +2057,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "Uso: `/reasoning <número>` o `/reasoning <low|medium|high|xhigh>`",
 	},
 	MsgModeUsage: {
-		LangEnglish:            "\nUse `/mode <name>` to switch.\nAvailable: `default` / `edit` / `plan` / `yolo`",
-		LangChinese:            "\n使用 `/mode <名称>` 切换模式\n可用值: `default` / `edit` / `plan` / `yolo`",
-		LangTraditionalChinese: "\n使用 `/mode <名稱>` 切換模式\n可用值: `default` / `edit` / `plan` / `yolo`",
-		LangJapanese:           "\n`/mode <名前>` で切り替え\n選択肢: `default` / `edit` / `plan` / `yolo`",
-		LangSpanish:            "\nUse `/mode <nombre>` para cambiar.\nDisponibles: `default` / `edit` / `plan` / `yolo`",
+		LangEnglish:            "\nUse `/mode <name>` to switch.\nAvailable: %s",
+		LangChinese:            "\n使用 `/mode <名称>` 切换模式\n可用值: %s",
+		LangTraditionalChinese: "\n使用 `/mode <名稱>` 切換模式\n可用值: %s",
+		LangJapanese:           "\n`/mode <名前>` で切り替え\n選択肢: %s",
+		LangSpanish:            "\nUse `/mode <nombre>` para cambiar.\nDisponibles: %s",
 	},
 	MsgLangSelectPlaceholder: {
 		LangEnglish: "Select language", LangChinese: "选择语言", LangTraditionalChinese: "選擇語言",
@@ -1981,11 +2207,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese: "（タイムアウト）", LangSpanish: " (tiempo de espera agotado)",
 	},
 	MsgCronScheduleLabel: {
-		LangEnglish:            "Schedule: %s (%s)\n",
-		LangChinese:            "调度: %s (%s)\n",
-		LangTraditionalChinese: "調度: %s (%s)\n",
-		LangJapanese:           "スケジュール: %s (%s)\n",
-		LangSpanish:            "Programación: %s (%s)\n",
+		LangEnglish:            "Schedule: %s `%s`\n",
+		LangChinese:            "调度: %s `%s`\n",
+		LangTraditionalChinese: "調度: %s `%s`\n",
+		LangJapanese:           "スケジュール: %s `%s`\n",
+		LangSpanish:            "Programación: %s `%s`\n",
 	},
 	MsgCronNextRunLabel: {
 		LangEnglish:            "Next run: %s\n",
@@ -2371,6 +2597,51 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "⚠️ 開発ビルドのため、バージョン確認ができません。ソースからビルドするか、リリース版をインストールしてください。",
 		LangSpanish:            "⚠️ Compilación de desarrollo — la verificación de versión no está disponible. Compile desde el código fuente o instale una versión publicada.",
 	},
+	MsgWebNotSupported: {
+		LangEnglish:            "⚠️ Web admin is not available in this build. Rebuild without the `no_web` tag to enable it.",
+		LangChinese:            "⚠️ 当前版本未包含 Web 管理后台。请去掉 `no_web` 标签重新编译以启用。",
+		LangTraditionalChinese: "⚠️ 目前版本未包含 Web 管理後台。請移除 `no_web` 標籤重新編譯以啟用。",
+		LangJapanese:           "⚠️ このビルドにはWeb管理画面が含まれていません。`no_web` タグなしで再ビルドしてください。",
+		LangSpanish:            "⚠️ La administración web no está incluida en esta compilación. Recompile sin la etiqueta `no_web`.",
+	},
+	MsgWebNotEnabled: {
+		LangEnglish:            "ℹ️ Web admin is not enabled.\n\nUse `/web setup` to configure and enable it.",
+		LangChinese:            "ℹ️ Web 管理后台未启用。\n\n使用 `/web setup` 配置并启用。",
+		LangTraditionalChinese: "ℹ️ Web 管理後台未啟用。\n\n使用 `/web setup` 設定並啟用。",
+		LangJapanese:           "ℹ️ Web管理画面は有効になっていません。\n\n`/web setup` で設定して有効にしてください。",
+		LangSpanish:            "ℹ️ La administración web no está habilitada.\n\nUsa `/web setup` para configurarla.",
+	},
+	MsgWebSetupSuccess: {
+		LangEnglish: "✅ Web admin configured!\n\n" +
+			"🌐 URL: %s\n🔑 Token: `%s`\n\n" +
+			"Open the URL in your browser and use the token to log in.",
+		LangChinese: "✅ Web 管理后台配置完成！\n\n" +
+			"🌐 地址：%s\n🔑 令牌：`%s`\n\n" +
+			"在浏览器打开地址，使用令牌登录。",
+		LangTraditionalChinese: "✅ Web 管理後台設定完成！\n\n" +
+			"🌐 網址：%s\n🔑 權杖：`%s`\n\n" +
+			"在瀏覽器開啟網址，使用權杖登入。",
+		LangJapanese: "✅ Web管理画面の設定が完了しました！\n\n" +
+			"🌐 URL: %s\n🔑 トークン: `%s`\n\n" +
+			"ブラウザでURLを開き、トークンでログインしてください。",
+		LangSpanish: "✅ Administración web configurada!\n\n" +
+			"🌐 URL: %s\n🔑 Token: `%s`\n\n" +
+			"Abre la URL en tu navegador y usa el token para iniciar sesión.",
+	},
+	MsgWebNeedRestart: {
+		LangEnglish:            "🔄 Restart the service with `/restart` to activate the web admin.",
+		LangChinese:            "🔄 请使用 `/restart` 重启服务以激活 Web 管理后台。",
+		LangTraditionalChinese: "🔄 請使用 `/restart` 重新啟動服務以啟動 Web 管理後台。",
+		LangJapanese:           "🔄 `/restart` でサービスを再起動して、Web管理画面を有効にしてください。",
+		LangSpanish:            "🔄 Reinicia el servicio con `/restart` para activar la administración web.",
+	},
+	MsgWebStatus: {
+		LangEnglish:            "🌐 **Web Admin**\n\nURL: %s",
+		LangChinese:            "🌐 **Web 管理后台**\n\n地址：%s",
+		LangTraditionalChinese: "🌐 **Web 管理後台**\n\n網址：%s",
+		LangJapanese:           "🌐 **Web管理画面**\n\nURL: %s",
+		LangSpanish:            "🌐 **Administración Web**\n\nURL: %s",
+	},
 	MsgAliasEmpty: {
 		LangEnglish:            "No aliases configured. Use `/alias add <trigger> <command>` to create one.",
 		LangChinese:            "暂无别名配置。使用 `/alias add <触发词> <命令>` 创建别名。",
@@ -2595,6 +2866,55 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "⏳ メッセージの送信が速すぎます。しばらくお待ちください。",
 		LangSpanish:            "⏳ Estás enviando mensajes demasiado rápido. Espera un momento.",
 	},
+	MsgBtwSent: {
+		LangEnglish:            "✅ Message injected into the current session.",
+		LangChinese:            "✅ 消息已注入当前会话。",
+		LangTraditionalChinese: "✅ 訊息已注入目前會話。",
+		LangJapanese:           "✅ メッセージを現在のセッションに注入しました。",
+		LangSpanish:            "✅ Mensaje inyectado en la sesión actual.",
+	},
+	MsgBtwSendFailed: {
+		LangEnglish:            "❌ Failed to inject message into the current session.",
+		LangChinese:            "❌ 消息注入当前会话失败。",
+		LangTraditionalChinese: "❌ 訊息注入目前會話失敗。",
+		LangJapanese:           "❌ 現在のセッションへのメッセージ注入に失敗しました。",
+		LangSpanish:            "❌ Error al inyectar el mensaje en la sesión actual.",
+	},
+	MsgWhoamiTitle: {
+		LangEnglish:            "🪪 **Your Identity**",
+		LangChinese:            "🪪 **你的身份信息**",
+		LangTraditionalChinese: "🪪 **你的身分資訊**",
+		LangJapanese:           "🪪 **あなたの身元情報**",
+		LangSpanish:            "🪪 **Tu identidad**",
+	},
+	MsgWhoamiCardTitle: {
+		LangEnglish:            "Your Identity",
+		LangChinese:            "你的身份信息",
+		LangTraditionalChinese: "你的身分資訊",
+		LangJapanese:           "あなたの身元情報",
+		LangSpanish:            "Tu identidad",
+	},
+	MsgWhoamiName: {
+		LangEnglish:            "Name",
+		LangChinese:            "名称",
+		LangTraditionalChinese: "名稱",
+		LangJapanese:           "名前",
+		LangSpanish:            "Nombre",
+	},
+	MsgWhoamiPlatform: {
+		LangEnglish:            "Platform",
+		LangChinese:            "平台",
+		LangTraditionalChinese: "平台",
+		LangJapanese:           "プラットフォーム",
+		LangSpanish:            "Plataforma",
+	},
+	MsgWhoamiUsage: {
+		LangEnglish:            "💡 Use the `User ID` above for `allow_from` and `admin_from` in your `config.toml`.",
+		LangChinese:            "💡 可将上方 `User ID` 填入 `config.toml` 的 `allow_from` 或 `admin_from` 中。",
+		LangTraditionalChinese: "💡 可將上方 `User ID` 填入 `config.toml` 的 `allow_from` 或 `admin_from` 中。",
+		LangJapanese:           "💡 上記の `User ID` を `config.toml` の `allow_from` や `admin_from` に設定してください。",
+		LangSpanish:            "💡 Usa el `User ID` de arriba para `allow_from` y `admin_from` en tu `config.toml`.",
+	},
 	MsgRelayNoBinding: {
 		LangEnglish: "No relay binding in this chat.\nUse `/bind <project>` to bind another bot.\nThe <project> is the project name from your config.toml.",
 		LangChinese: "当前群聊没有中继绑定。\n使用 `/bind <项目名>` 绑定另一个机器人。\n<项目名> 是 config.toml 中 [[projects]] 的 name 字段。",
@@ -2649,18 +2969,18 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "✅ ¡Enlace exitoso! Grupo actual: %s\n\nAhora puede pedir a este bot que consulte a %s.\nEjemplo: \"Pregunta a %s sobre ...\"",
 	},
 	MsgRelaySetupHint: {
-		LangEnglish:            "\n\n⚠️ This agent does not auto-inject relay instructions.\nPlease run `/bind setup` or `/cron setup` to write instructions to %s.",
-		LangChinese:            "\n\n⚠️ 当前 agent 不会自动注入中继指令。\n请运行 `/bind setup` 或 `/cron setup` 将指令写入 %s。",
-		LangTraditionalChinese: "\n\n⚠️ 當前 agent 不會自動注入中繼指令。\n請執行 `/bind setup` 或 `/cron setup` 將指令寫入 %s。",
-		LangJapanese:           "\n\n⚠️ このエージェントはリレー指示を自動注入しません。\n`/bind setup` または `/cron setup` を実行して %s に指示を書き込んでください。",
-		LangSpanish:            "\n\n⚠️ Este agente no inyecta instrucciones de relay automáticamente.\nEjecute `/bind setup` o `/cron setup` para escribir las instrucciones en %s.",
+		LangEnglish:            "\n\n⚠️ This agent does not auto-inject cc-connect instructions.\nPlease run `/bind setup` or `/cron setup` to write instructions to %s.",
+		LangChinese:            "\n\n⚠️ 当前 agent 不会自动注入 cc-connect 指令。\n请运行 `/bind setup` 或 `/cron setup` 将指令写入 %s。",
+		LangTraditionalChinese: "\n\n⚠️ 當前 agent 不會自動注入 cc-connect 指令。\n請執行 `/bind setup` 或 `/cron setup` 將指令寫入 %s。",
+		LangJapanese:           "\n\n⚠️ このエージェントは cc-connect の指示を自動注入しません。\n`/bind setup` または `/cron setup` を実行して %s に指示を書き込んでください。",
+		LangSpanish:            "\n\n⚠️ Este agente no inyecta automáticamente las instrucciones de cc-connect.\nEjecute `/bind setup` o `/cron setup` para escribirlas en %s.",
 	},
 	MsgRelaySetupOK: {
-		LangEnglish:            "✅ cc-connect instructions written to %s\nThe agent will now know how to use relay and cron.",
-		LangChinese:            "✅ cc-connect 指令已写入 %s\nagent 现在可以使用中继和定时任务功能了。",
-		LangTraditionalChinese: "✅ cc-connect 指令已寫入 %s\nagent 現在可以使用中繼和定時任務功能了。",
-		LangJapanese:           "✅ cc-connect の指示を %s に書き込みました。\nエージェントがリレーとcronを使用できるようになりました。",
-		LangSpanish:            "✅ Instrucciones de cc-connect escritas en %s\nEl agente ahora puede usar relay y cron.",
+		LangEnglish:            "✅ cc-connect instructions written to %s\nThe agent can now use relay, cron, and attachment send-back.",
+		LangChinese:            "✅ cc-connect 指令已写入 %s\nagent 现在可以使用中继、定时任务和附件回传功能了。",
+		LangTraditionalChinese: "✅ cc-connect 指令已寫入 %s\nagent 現在可以使用中繼、定時任務和附件回傳功能了。",
+		LangJapanese:           "✅ cc-connect の指示を %s に書き込みました。\nエージェントがリレー、cron、添付ファイル返送を使えるようになりました。",
+		LangSpanish:            "✅ Instrucciones de cc-connect escritas en %s\nEl agente ahora puede usar relay, cron y reenvío de adjuntos.",
 	},
 	MsgRelaySetupExists: {
 		LangEnglish:            "ℹ️ cc-connect instructions already exist in %s — no changes made.",
@@ -2684,11 +3004,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "✅ Este agente soporta nativamente las instrucciones de cc-connect — no se necesita configuración.",
 	},
 	MsgCronSetupOK: {
-		LangEnglish:            "✅ Cron instructions written to %s\nYou can now tell the agent to create scheduled tasks in natural language.",
-		LangChinese:            "✅ 定时任务指令已写入 %s\n你现在可以用自然语言让 agent 创建定时任务了。",
-		LangTraditionalChinese: "✅ 定時任務指令已寫入 %s\n你現在可以用自然語言讓 agent 建立定時任務了。",
-		LangJapanese:           "✅ cron の指示を %s に書き込みました。\n自然言語でエージェントにスケジュールタスクの作成を依頼できるようになりました。",
-		LangSpanish:            "✅ Instrucciones de cron escritas en %s\nAhora puede decirle al agente que cree tareas programadas en lenguaje natural.",
+		LangEnglish:            "✅ cc-connect instructions written to %s\nThe agent can now use relay, cron, and attachment send-back.",
+		LangChinese:            "✅ cc-connect 指令已写入 %s\nagent 现在可以使用中继、定时任务和附件回传功能了。",
+		LangTraditionalChinese: "✅ cc-connect 指令已寫入 %s\nagent 現在可以使用中繼、定時任務和附件回傳功能了。",
+		LangJapanese:           "✅ cc-connect の指示を %s に書き込みました。\nエージェントがリレー、cron、添付ファイル返送を使えるようになりました。",
+		LangSpanish:            "✅ Instrucciones de cc-connect escritas en %s\nEl agente ahora puede usar relay, cron y reenvío de adjuntos.",
 	},
 	MsgSearchUsage: {
 		LangEnglish:            "Usage: /search <keyword>\nSearch sessions by name or ID.",
@@ -2951,11 +3271,11 @@ var messages = map[MsgKey]map[Language]string{
 		LangSpanish:            "Ejecutar un comando shell, arg: <comando>",
 	},
 	MsgBuiltinCmdDir: {
-		LangEnglish:            "Show or switch agent working directory, arg: <path>",
-		LangChinese:            "查看或切换 Agent 工作目录，参数: <路径>",
-		LangTraditionalChinese: "查看或切換 Agent 工作目錄，參數: <路徑>",
-		LangJapanese:           "エージェントの作業ディレクトリを表示/変更、引数: <パス>",
-		LangSpanish:            "Ver o cambiar el directorio de trabajo del agente, arg: <ruta>",
+		LangEnglish:            "Show, switch, or reset agent working directory, arg: <path>",
+		LangChinese:            "查看、切换或重置 Agent 工作目录，参数: <路径>",
+		LangTraditionalChinese: "查看、切換或重置 Agent 工作目錄，參數: <路徑>",
+		LangJapanese:           "エージェントの作業ディレクトリを表示/変更/リセット、引数: <パス>",
+		LangSpanish:            "Ver, cambiar o restablecer el directorio de trabajo del agente, arg: <ruta>",
 	},
 	MsgDirChanged: {
 		LangEnglish:            "✅ Work directory changed to: `%s`\nThe next session will start in this directory.",
@@ -2971,12 +3291,19 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "📂 現在の作業ディレクトリ: `%s`",
 		LangSpanish:            "📂 Directorio de trabajo actual: `%s`",
 	},
+	MsgDirReset: {
+		LangEnglish:            "✅ Work directory reset to the configured default: `%s`",
+		LangChinese:            "✅ 工作目录已重置为配置的默认目录: `%s`",
+		LangTraditionalChinese: "✅ 工作目錄已重置為設定的預設目錄: `%s`",
+		LangJapanese:           "✅ 作業ディレクトリを設定済みのデフォルトに戻しました: `%s`",
+		LangSpanish:            "✅ El directorio de trabajo se restauró al valor predeterminado configurado: `%s`",
+	},
 	MsgDirUsage: {
-		LangEnglish:            "Usage: `/dir <path>`\nExample: `/dir ../project`",
-		LangChinese:            "用法: `/dir <路径>`\n示例: `/dir ../project`",
-		LangTraditionalChinese: "用法: `/dir <路徑>`\n範例: `/dir ../project`",
-		LangJapanese:           "使い方: `/dir <パス>`\n例: `/dir ../project`",
-		LangSpanish:            "Uso: `/dir <ruta>`\nEjemplo: `/dir ../project`",
+		LangEnglish:            "Usage: `/dir <path>`\n       `/dir reset`\nExample: `/dir ../project`",
+		LangChinese:            "用法: `/dir <路径>`\n      `/dir reset`\n示例: `/dir ../project`",
+		LangTraditionalChinese: "用法: `/dir <路徑>`\n      `/dir reset`\n範例: `/dir ../project`",
+		LangJapanese:           "使い方: `/dir <パス>`\n       `/dir reset`\n例: `/dir ../project`",
+		LangSpanish:            "Uso: `/dir <ruta>`\n      `/dir reset`\nEjemplo: `/dir ../project`",
 	},
 	MsgDirNotSupported: {
 		LangEnglish:            "This agent does not support dynamic work directory switching.",
@@ -2991,6 +3318,76 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "❌ 目錄不存在: `%s`",
 		LangJapanese:           "❌ ディレクトリが存在しません: `%s`",
 		LangSpanish:            "❌ El directorio no existe: `%s`",
+	},
+	MsgDirHistoryTitle: {
+		LangEnglish:            "📋 History:",
+		LangChinese:            "📋 历史记录:",
+		LangTraditionalChinese: "📋 歷史記錄:",
+		LangJapanese:           "📋 履歴:",
+		LangSpanish:            "📋 Historial:",
+	},
+	MsgDirHistoryHint: {
+		LangEnglish:            "💡 Use `/dir <number>` to switch, or `/dir -` for previous.",
+		LangChinese:            "💡 使用 `/dir <序号>` 切换，或 `/dir -` 返回上一个目录。",
+		LangTraditionalChinese: "💡 使用 `/dir <序號>` 切換，或 `/dir -` 返回上一個目錄。",
+		LangJapanese:           "💡 `/dir <番号>` で切り替え、`/dir -` で前のディレクトリに戻ります。",
+		LangSpanish:            "💡 Usa `/dir <número>` para cambiar, o `/dir -` para el anterior.",
+	},
+	MsgDirInvalidIndex: {
+		LangEnglish:            "❌ Invalid history index: %d",
+		LangChinese:            "❌ 无效的历史序号: %d",
+		LangTraditionalChinese: "❌ 無效的歷史序號: %d",
+		LangJapanese:           "❌ 無効な履歴番号: %d",
+		LangSpanish:            "❌ Índice de historial inválido: %d",
+	},
+	MsgDirNoHistory: {
+		LangEnglish:            "❌ No directory history available.",
+		LangChinese:            "❌ 暂无目录历史记录。",
+		LangTraditionalChinese: "❌ 暫無目錄歷史記錄。",
+		LangJapanese:           "❌ ディレクトリの履歴がありません。",
+		LangSpanish:            "❌ No hay historial de directorios.",
+	},
+	MsgDirNoPrevious: {
+		LangEnglish:            "❌ No previous directory in history.",
+		LangChinese:            "❌ 没有上一个目录记录。",
+		LangTraditionalChinese: "❌ 沒有上一個目錄記錄。",
+		LangJapanese:           "❌ 前のディレクトリが履歴にありません。",
+		LangSpanish:            "❌ No hay directorio anterior en el historial.",
+	},
+	MsgDirCardTitle: {
+		LangEnglish:            "Working directory",
+		LangChinese:            "工作目录",
+		LangTraditionalChinese: "工作目錄",
+		LangJapanese:           "作業ディレクトリ",
+		LangSpanish:            "Directorio de trabajo",
+	},
+	MsgDirCardPageHint: {
+		LangEnglish:            "Page %d/%d — use `/dir <page>` or the buttons below.",
+		LangChinese:            "第 %d/%d 页 — 可用 `/dir <页码>` 或下方按钮翻页。",
+		LangTraditionalChinese: "第 %d/%d 頁 — 可用 `/dir <頁碼>` 或下方按鈕翻頁。",
+		LangJapanese:           "%d/%d ページ — `/dir <ページ>` または下のボタンで移動。",
+		LangSpanish:            "Página %d/%d — usa `/dir <página>` o los botones.",
+	},
+	MsgDirCardEmptyHistory: {
+		LangEnglish:            "No directory history yet. Type `/dir <path>` to switch, or use **Reset** to restore the default.",
+		LangChinese:            "暂无目录历史。可发送 `/dir <路径>` 切换，或点 **重置** 恢复默认目录。",
+		LangTraditionalChinese: "暫無目錄歷史。可傳送 `/dir <路徑>` 切換，或點 **重置** 恢復預設目錄。",
+		LangJapanese:           "まだディレクトリ履歴がありません。`/dir <パス>` で切替えるか、**リセット** で既定に戻せます。",
+		LangSpanish:            "Aún no hay historial de directorios. Usa `/dir <ruta>` o **Restablecer** al valor por defecto.",
+	},
+	MsgDirCardReset: {
+		LangEnglish:            "Reset",
+		LangChinese:            "重置",
+		LangTraditionalChinese: "重置",
+		LangJapanese:           "リセット",
+		LangSpanish:            "Restablecer",
+	},
+	MsgDirCardPrev: {
+		LangEnglish:            "Previous",
+		LangChinese:            "上一目录",
+		LangTraditionalChinese: "上一目錄",
+		LangJapanese:           "前へ",
+		LangSpanish:            "Anterior",
 	},
 
 	// Multi-workspace messages
@@ -3014,6 +3411,20 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "工作區: `%s`\n綁定時間: %s",
 		LangJapanese:           "ワークスペース: `%s`\nバインド: %s",
 		LangSpanish:            "Workspace: `%s`\nVinculado: %s",
+	},
+	MsgWsInfoShared: {
+		LangEnglish:            "Workspace: `%s`\nBound: %s\nSource: shared",
+		LangChinese:            "工作区: `%s`\n绑定时间: %s\n来源: shared",
+		LangTraditionalChinese: "工作區: `%s`\n綁定時間: %s\n來源: shared",
+		LangJapanese:           "ワークスペース: `%s`\nバインド: %s\nソース: shared",
+		LangSpanish:            "Workspace: `%s`\nVinculado: %s\nOrigen: shared",
+	},
+	MsgWsUsage: {
+		LangEnglish:            "Usage: `/workspace [bind <name> | route <absolute-path> | init <url> | unbind | list | shared ...]`",
+		LangChinese:            "用法: `/workspace [bind <名称> | route <绝对路径> | init <仓库地址> | unbind | list | shared ...]`",
+		LangTraditionalChinese: "用法: `/workspace [bind <名稱> | route <絕對路徑> | init <倉庫地址> | unbind | list | shared ...]`",
+		LangJapanese:           "使い方: `/workspace [bind <名前> | route <絶対パス> | init <url> | unbind | list | shared ...]`",
+		LangSpanish:            "Uso: `/workspace [bind <nombre> | route <ruta-absoluta> | init <url> | unbind | list | shared ...]`",
 	},
 	MsgWsInitUsage: {
 		LangEnglish:            "Usage: `/workspace init <git-url>`",
@@ -3043,6 +3454,41 @@ var messages = map[MsgKey]map[Language]string{
 		LangJapanese:           "ワークスペースが見つかりません: `%s`",
 		LangSpanish:            "Workspace no encontrado: `%s`",
 	},
+	MsgWsRouteUsage: {
+		LangEnglish:            "Usage: `/workspace route <absolute-path>`",
+		LangChinese:            "用法: `/workspace route <绝对路径>`",
+		LangTraditionalChinese: "用法: `/workspace route <絕對路徑>`",
+		LangJapanese:           "使い方: `/workspace route <絶対パス>`",
+		LangSpanish:            "Uso: `/workspace route <ruta-absoluta>`",
+	},
+	MsgWsRouteSuccess: {
+		LangEnglish:            "✅ Workspace routed: `%s`",
+		LangChinese:            "✅ 工作区路由成功: `%s`",
+		LangTraditionalChinese: "✅ 工作區路由成功: `%s`",
+		LangJapanese:           "✅ ワークスペースをルーティングしました: `%s`",
+		LangSpanish:            "✅ Workspace enrutado: `%s`",
+	},
+	MsgWsRouteAbsoluteRequired: {
+		LangEnglish:            "Workspace route must use an absolute path: `%s`",
+		LangChinese:            "工作区路由必须使用绝对路径: `%s`",
+		LangTraditionalChinese: "工作區路由必須使用絕對路徑: `%s`",
+		LangJapanese:           "ワークスペースの route には絶対パスが必要です: `%s`",
+		LangSpanish:            "La ruta del workspace debe ser absoluta: `%s`",
+	},
+	MsgWsRouteNotFound: {
+		LangEnglish:            "Workspace path not found: `%s`",
+		LangChinese:            "工作区路径不存在: `%s`",
+		LangTraditionalChinese: "工作區路徑不存在: `%s`",
+		LangJapanese:           "ワークスペースのパスが見つかりません: `%s`",
+		LangSpanish:            "Ruta de workspace no encontrada: `%s`",
+	},
+	MsgWsRouteNotDirectory: {
+		LangEnglish:            "Workspace route target is not a directory: `%s`",
+		LangChinese:            "工作区路由目标不是目录: `%s`",
+		LangTraditionalChinese: "工作區路由目標不是目錄: `%s`",
+		LangJapanese:           "ワークスペースの route 先がディレクトリではありません: `%s`",
+		LangSpanish:            "El destino de workspace route no es un directorio: `%s`",
+	},
 	MsgWsUnbindSuccess: {
 		LangEnglish:            "✅ Workspace unbound.",
 		LangChinese:            "✅ 已解除工作区绑定。",
@@ -3063,6 +3509,62 @@ var messages = map[MsgKey]map[Language]string{
 		LangTraditionalChinese: "已綁定的工作區：",
 		LangJapanese:           "バインドされたワークスペース：",
 		LangSpanish:            "Workspaces vinculados:",
+	},
+	MsgWsSharedNoBinding: {
+		LangEnglish:            "No shared workspace bound to this channel.",
+		LangChinese:            "此频道未绑定共享工作区。",
+		LangTraditionalChinese: "此頻道未綁定共享工作區。",
+		LangJapanese:           "このチャンネルに共有ワークスペースがバインドされていません。",
+		LangSpanish:            "No hay workspace compartido vinculado a este canal.",
+	},
+	MsgWsSharedUsage: {
+		LangEnglish:            "Usage: `/workspace shared [bind <name> | route <absolute-path> | init <url> | unbind | list]`",
+		LangChinese:            "用法: `/workspace shared [bind <名称> | route <绝对路径> | init <仓库地址> | unbind | list]`",
+		LangTraditionalChinese: "用法: `/workspace shared [bind <名稱> | route <絕對路徑> | init <倉庫地址> | unbind | list]`",
+		LangJapanese:           "使い方: `/workspace shared [bind <名前> | route <絶対パス> | init <url> | unbind | list]`",
+		LangSpanish:            "Uso: `/workspace shared [bind <nombre> | route <ruta-absoluta> | init <url> | unbind | list]`",
+	},
+	MsgWsSharedBindSuccess: {
+		LangEnglish:            "✅ Shared workspace bound: `%s`",
+		LangChinese:            "✅ 共享工作区绑定成功: `%s`",
+		LangTraditionalChinese: "✅ 共享工作區綁定成功: `%s`",
+		LangJapanese:           "✅ 共有ワークスペースをバインドしました: `%s`",
+		LangSpanish:            "✅ Workspace compartido vinculado: `%s`",
+	},
+	MsgWsSharedRouteSuccess: {
+		LangEnglish:            "✅ Shared workspace routed: `%s`",
+		LangChinese:            "✅ 共享工作区路由成功: `%s`",
+		LangTraditionalChinese: "✅ 共享工作區路由成功: `%s`",
+		LangJapanese:           "✅ 共有ワークスペースをルーティングしました: `%s`",
+		LangSpanish:            "✅ Workspace compartido enrutado: `%s`",
+	},
+	MsgWsSharedUnbindSuccess: {
+		LangEnglish:            "✅ Shared workspace unbound.",
+		LangChinese:            "✅ 已解除共享工作区绑定。",
+		LangTraditionalChinese: "✅ 已解除共享工作區綁定。",
+		LangJapanese:           "✅ 共有ワークスペースのバインドを解除しました。",
+		LangSpanish:            "✅ Workspace compartido desvinculado.",
+	},
+	MsgWsSharedListEmpty: {
+		LangEnglish:            "No shared workspaces bound.",
+		LangChinese:            "没有绑定的共享工作区。",
+		LangTraditionalChinese: "沒有綁定的共享工作區。",
+		LangJapanese:           "バインドされた共有ワークスペースがありません。",
+		LangSpanish:            "No hay workspaces compartidos vinculados.",
+	},
+	MsgWsSharedListTitle: {
+		LangEnglish:            "Shared workspaces:",
+		LangChinese:            "共享工作区：",
+		LangTraditionalChinese: "共享工作區：",
+		LangJapanese:           "共有ワークスペース：",
+		LangSpanish:            "Workspaces compartidos:",
+	},
+	MsgWsSharedOnlyHint: {
+		LangEnglish:            "The current effective workspace comes from the shared layer. Use `/workspace shared unbind` to remove it.",
+		LangChinese:            "当前生效的工作区来自 shared 层。请使用 `/workspace shared unbind` 解除绑定。",
+		LangTraditionalChinese: "當前生效的工作區來自 shared 層。請使用 `/workspace shared unbind` 解除綁定。",
+		LangJapanese:           "現在有効なワークスペースは shared レイヤー由来です。解除するには `/workspace shared unbind` を使用してください。",
+		LangSpanish:            "El workspace efectivo actual proviene de la capa shared. Usa `/workspace shared unbind` para quitarlo.",
 	},
 	MsgWsNotFoundHint: {
 		LangEnglish:            "No workspace found for this channel. Send me a git repo URL to clone, or use `/workspace init <url>`.",

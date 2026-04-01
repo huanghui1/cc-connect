@@ -24,10 +24,35 @@ type ReplyContextReconstructor interface {
 	ReconstructReplyCtx(sessionKey string) (any, error)
 }
 
+// CronReplyTargetResolver is an optional interface for platforms that need to
+// map a logical cron session key to the actual reply target used at execution
+// time. This is useful for platforms where proactive replies may need to create
+// or switch to a thread before the cron run starts.
+//
+// Implementations that do not need special handling should return
+// ErrNotSupported so callers can fall back to ReconstructReplyCtx(sessionKey).
+type CronReplyTargetResolver interface {
+	ResolveCronReplyTarget(sessionKey string, title string) (resolvedSessionKey string, replyCtx any, err error)
+}
+
 // SessionEnvInjector is an optional interface for agents that accept
 // per-session environment variables (e.g. CC_PROJECT, CC_SESSION_KEY).
 type SessionEnvInjector interface {
 	SetSessionEnv(env []string)
+}
+
+// FormattingInstructionProvider is an optional interface for platforms that
+// provide platform-specific formatting instructions for the agent system prompt
+// (e.g., Slack mrkdwn vs standard Markdown).
+type FormattingInstructionProvider interface {
+	FormattingInstructions() string
+}
+
+// PlatformPromptInjector is an optional interface for agents that can receive
+// platform-specific prompt fragments (e.g., formatting instructions).
+// The engine calls this before StartSession when the platform provides formatting.
+type PlatformPromptInjector interface {
+	SetPlatformPrompt(prompt string)
 }
 
 // AgentSystemPrompt returns the system prompt fragment that informs agents about
@@ -35,9 +60,19 @@ type SessionEnvInjector interface {
 // The prompt is designed to be appended to the agent's existing system prompt.
 func AgentSystemPrompt() string {
 	return `You are running inside cc-connect, a bridge that connects you to messaging platforms.
-Your responses are automatically delivered to the user — just reply normally, do NOT use cc-connect send.
+Your normal text responses are automatically delivered to the user — just reply normally, do NOT use cc-connect send for ordinary text replies.
 
 ## Available tools
+
+### Send generated images or files back to the user
+When you generate a local image or file that should be sent to the user, use:
+
+  cc-connect send --image /absolute/path/to/image.png
+  cc-connect send --file /absolute/path/to/report.pdf
+  cc-connect send --file /absolute/path/to/report.pdf --image /absolute/path/to/chart.png
+
+You may repeat --image / --file multiple times. Use this only for generated attachments that need to be delivered to the user.
+If you include --message, do not repeat the exact same sentence again in your normal reply, because your normal reply is also delivered automatically.
 
 ### Scheduled tasks (cron)
 When the user asks you to do something on a schedule (e.g. "每天早上6点帮我总结GitHub trending"), use the Bash tool to run:
@@ -46,9 +81,15 @@ When the user asks you to do something on a schedule (e.g. "每天早上6点帮�
 
 Environment variables CC_PROJECT and CC_SESSION_KEY are already set, so you do NOT need to specify --project or --session-key.
 
+Optional flags:
+  --session-mode <mode>     reuse (default) or new-per-run (fresh session each trigger)
+  --timeout-mins <n>        max wait per run in minutes (default 30, 0 = unlimited)
+  --exec <command>          run a shell command directly instead of --prompt
+
 Examples:
   cc-connect cron add --cron "0 6 * * *" --prompt "Collect GitHub trending repos and send a summary" --desc "Daily GitHub Trending"
   cc-connect cron add --cron "0 9 * * 1" --prompt "Generate a weekly project status report" --desc "Weekly Report"
+  cc-connect cron add --cron "*/2 * * * *" --exec "ipconfig" --session-mode new-per-run --desc "Every 2 min ipconfig"
 
 You can also list or delete cron jobs:
   cc-connect cron list
@@ -85,9 +126,32 @@ type TypingIndicator interface {
 	StartTyping(ctx context.Context, replyCtx any) (stop func())
 }
 
+// ImageSender is an optional interface for platforms that support sending images.
+type ImageSender interface {
+	SendImage(ctx context.Context, replyCtx any, img ImageAttachment) error
+}
+
+// FileSender is an optional interface for platforms that support sending files.
+type FileSender interface {
+	SendFile(ctx context.Context, replyCtx any, file FileAttachment) error
+}
+
 // MessageUpdater is an optional interface for platforms that support updating messages.
 type MessageUpdater interface {
 	UpdateMessage(ctx context.Context, replyCtx any, content string) error
+}
+
+// ProgressStyleProvider is an optional interface for platforms that expose
+// a preferred style for intermediate progress rendering.
+// Typical values: "legacy", "compact", "card".
+type ProgressStyleProvider interface {
+	ProgressStyle() string
+}
+
+// ProgressCardPayloadSupport is an optional interface for platforms that can
+// parse and render structured progress-card payloads.
+type ProgressCardPayloadSupport interface {
+	SupportsProgressCardPayload() bool
 }
 
 // ButtonOption represents a clickable inline button.
@@ -120,6 +184,27 @@ type CardNavigationHandler func(action string, sessionKey string) *Card
 // card navigation (updating the existing card instead of sending a new message).
 type CardNavigable interface {
 	SetCardNavigationHandler(h CardNavigationHandler)
+}
+
+// PlatformLifecycleHandler receives readiness state transitions from async
+// recoverable platforms.
+type PlatformLifecycleHandler interface {
+	OnPlatformReady(p Platform)
+	OnPlatformUnavailable(p Platform, err error)
+}
+
+// AsyncRecoverablePlatform is an optional interface for platforms that start
+// a background recovery loop and later report readiness or unavailability.
+//
+// Platforms implementing this interface may return from Start() before they are
+// actually ready to receive traffic. Callers must treat OnPlatformReady as the
+// signal that deferred platform capabilities may be initialized and the
+// platform is usable. A nil Start() return therefore means the recovery loop
+// was launched successfully, not necessarily that an initial connection was
+// established.
+type AsyncRecoverablePlatform interface {
+	Platform
+	SetLifecycleHandler(h PlatformLifecycleHandler)
 }
 
 // MessageHandler is called by platforms when a new message arrives.
@@ -177,6 +262,7 @@ type ProviderConfig struct {
 	APIKey   string
 	BaseURL  string
 	Model    string
+	Models   []ModelOption     // pre-configured list of available models for this provider
 	Thinking string            // override thinking type sent to this provider ("disabled", "enabled", or "" for no rewrite)
 	Env      map[string]string // arbitrary extra env vars (e.g. CLAUDE_CODE_USE_BEDROCK=1)
 }
@@ -217,8 +303,9 @@ type ReasoningEffortSwitcher interface {
 
 // ModelOption describes a selectable model.
 type ModelOption struct {
-	Name string // model identifier passed to CLI
-	Desc string // short description (display_name or empty)
+	Name  string // model identifier passed to CLI
+	Desc  string // short description (display_name or empty)
+	Alias string // optional short alias for the /model command (e.g. "codex" for "gpt-5.3-codex")
 }
 
 // UsageReporter is an optional interface for agents that can report account or
@@ -303,6 +390,12 @@ type ModeSwitcher interface {
 	SetMode(mode string)
 	GetMode() string
 	PermissionModes() []PermissionModeInfo
+}
+
+// LiveModeSwitcher is an optional interface for running agent sessions that can
+// apply a mode change immediately without restarting the process.
+type LiveModeSwitcher interface {
+	SetLiveMode(mode string) bool
 }
 
 // PermissionModeInfo describes a permission mode for display.
