@@ -40,7 +40,8 @@ type Agent struct {
 	providers    []core.ProviderConfig
 	activeIdx    int // -1 = no provider set
 	sessionEnv   []string
-	routerURL    string // Claude Code Router URL (e.g., "http://127.0.0.1:3456")
+	configEnv    []string // extra env vars from config (e.g. http_proxy)
+	routerURL    string   // Claude Code Router URL (e.g., "http://127.0.0.1:3456")
 	routerAPIKey string // Claude Code Router API key (optional)
 
 	providerProxy *core.ProviderProxy // local proxy for third-party providers
@@ -53,6 +54,11 @@ func New(opts map[string]any) (core.Agent, error) {
 	workDir, _ := opts["work_dir"].(string)
 	if workDir == "" {
 		workDir = "."
+	}
+	if strings.HasPrefix(workDir, "~/") {
+		if home, err := os.UserHomeDir(); err == nil {
+			workDir = filepath.Join(home, workDir[2:])
+		}
 	}
 	model, _ := opts["model"].(string)
 	mode, _ := opts["mode"].(string)
@@ -71,6 +77,16 @@ func New(opts map[string]any) (core.Agent, error) {
 	routerURL, _ := opts["router_url"].(string)
 	routerAPIKey, _ := opts["router_api_key"].(string)
 
+	// Extra env vars from config (e.g. http_proxy, https_proxy)
+	var configEnv []string
+	if envMap, ok := opts["env"].(map[string]any); ok {
+		for k, v := range envMap {
+			if s, ok := v.(string); ok {
+				configEnv = append(configEnv, k+"="+s)
+			}
+		}
+	}
+
 	if _, err := exec.LookPath("claude"); err != nil {
 		return nil, fmt.Errorf("claudecode: 'claude' CLI not found in PATH, please install Claude Code first")
 	}
@@ -81,6 +97,7 @@ func New(opts map[string]any) (core.Agent, error) {
 		mode:         mode,
 		allowedTools: allowedTools,
 		activeIdx:    -1,
+		configEnv:    configEnv,
 		routerURL:    routerURL,
 		routerAPIKey: routerAPIKey,
 	}, nil
@@ -215,6 +232,7 @@ func (a *Agent) StartSession(ctx context.Context, sessionID string) (core.AgentS
 	copy(tools, a.allowedTools)
 	model := a.model
 	extraEnv := a.providerEnvLocked()
+	extraEnv = append(extraEnv, a.configEnv...)
 	extraEnv = append(extraEnv, a.sessionEnv...)
 
 	// Add Claude Code Router environment variables if configured

@@ -43,6 +43,7 @@ func newClaudeSession(ctx context.Context, workDir, model, sessionID, mode strin
 	sessionCtx, cancel := context.WithCancel(ctx)
 
 	args := []string{
+		"--chrome",
 		"--output-format", "stream-json",
 		"--verbose",
 		"--input-format", "stream-json",
