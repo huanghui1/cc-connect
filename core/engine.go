@@ -2290,7 +2290,9 @@ func (e *Engine) getOrCreateWorkspaceAgent(workspace string) (Agent, *SessionMan
 	// Create a new agent instance with this workspace's work_dir
 	opts := make(map[string]any)
 	if snapshotter, ok := e.agent.(WorkspaceAgentOptionSnapshotter); ok {
-		for k, v := range snapshotter.WorkspaceAgentOptions() {
+		wsOpts := snapshotter.WorkspaceAgentOptions()
+		slog.Debug("getOrCreateWorkspaceAgent: WorkspaceAgentOptions", "opts", wsOpts)
+		for k, v := range wsOpts {
 			opts[k] = v
 		}
 	}
@@ -4148,15 +4150,25 @@ func (e *Engine) handleWorkspaceCommand(p Platform, msg *Message, args []string)
 		return true
 	}
 	bindWorkspace := func(bindingKey, wsName string, successKey MsgKey) bool {
-		wsPath := filepath.Join(e.baseDir, wsName)
+		slog.Debug("workspace bind attempt", "baseDir", e.baseDir, "wsName", wsName)
 
-		// Check if workspace directory exists
-		if _, err := os.Stat(wsPath); os.IsNotExist(err) {
+		// Use resolveLocalDirPath like initWorkspace does, to handle cross-platform paths
+		dirPath, err := resolveLocalDirPath(wsName, e.baseDir)
+		if err != nil {
+			slog.Debug("workspace bind: resolveLocalDirPath failed", "wsName", wsName, "error", err)
 			e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgWsBindNotFound, wsName))
 			return false
 		}
 
-		e.workspaceBindings.Bind(bindingKey, channelKey, resolveChannelName(), normalizeWorkspacePath(wsPath))
+		info, statErr := os.Stat(dirPath)
+		if statErr != nil || !info.IsDir() {
+			slog.Debug("workspace bind: directory does not exist", "dirPath", dirPath)
+			e.reply(p, msg.ReplyCtx, e.i18n.Tf(MsgWsBindNotFound, wsName))
+			return false
+		}
+
+		slog.Debug("workspace bind: binding", "bindingKey", bindingKey, "channelKey", channelKey, "dirPath", dirPath)
+		e.workspaceBindings.Bind(bindingKey, channelKey, resolveChannelName(), normalizeWorkspacePath(dirPath))
 		e.reply(p, msg.ReplyCtx, e.i18n.Tf(successKey, wsName))
 		return true
 	}
@@ -4241,6 +4253,7 @@ func (e *Engine) handleWorkspaceCommand(p Platform, msg *Message, args []string)
 			return
 		}
 		bindWorkspace(projectKey, args[1], MsgWsBindSuccess)
+		return
 
 	case "route":
 		if len(args) < 2 {

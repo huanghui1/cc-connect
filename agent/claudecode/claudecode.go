@@ -47,6 +47,7 @@ type Agent struct {
 	providers        []core.ProviderConfig
 	activeIdx        int // -1 = no provider set
 	sessionEnv       []string
+	configEnv        []string // extra env vars from config (e.g. http_proxy)
 	routerURL        string // Claude Code Router URL (e.g., "http://127.0.0.1:3456")
 	routerAPIKey     string // Claude Code Router API key (optional)
 
@@ -163,6 +164,22 @@ func New(opts map[string]any) (core.Agent, error) {
 	routerURL, _ := opts["router_url"].(string)
 	routerAPIKey, _ := opts["router_api_key"].(string)
 
+	// Extra env vars from config (e.g. http_proxy, https_proxy)
+	var configEnv []string
+	switch envMap := opts["env"].(type) {
+	case map[string]any:
+		for k, v := range envMap {
+			if s, ok := v.(string); ok {
+				configEnv = append(configEnv, k+"="+s)
+			}
+		}
+	case map[string]string:
+		for k, v := range envMap {
+			configEnv = append(configEnv, k+"="+v)
+		}
+	}
+	slog.Debug("claudecode: configEnv loaded", "count", len(configEnv), "env", configEnv)
+
 	// run_as_user: optional OS-user isolation. Injected into opts from
 	// the project-level config field by cmd/cc-connect/main.go.
 	spawnOpts := core.SpawnOptions{}
@@ -198,6 +215,7 @@ func New(opts map[string]any) (core.Agent, error) {
 		disallowedTools:  disallowedTools,
 		maxContextTokens: maxContextTokens,
 		activeIdx:        -1,
+		configEnv:        configEnv,
 		routerURL:        routerURL,
 		routerAPIKey:     routerAPIKey,
 		spawnOpts:        spawnOpts,
@@ -390,6 +408,8 @@ func (a *Agent) StartSession(ctx context.Context, sessionID string) (core.AgentS
 	model := a.model
 	effort := a.reasoningEffort
 	extraEnv := a.runtimeEnvLocked()
+	extraEnv = append(extraEnv, a.configEnv...)
+	slog.Debug("claudecode: StartSession extraEnv", "count", len(extraEnv), "env", extraEnv)
 
 	activeIdx := a.activeIdx
 	var activeProviderName string
@@ -669,6 +689,24 @@ func (a *Agent) GetRunAsEnv() []string {
 	out := make([]string, len(a.spawnOpts.EnvAllowlist))
 	copy(out, a.spawnOpts.EnvAllowlist)
 	return out
+}
+
+// WorkspaceAgentOptions returns constructor options needed to recreate this agent
+// in a different workspace, including the env vars from config.
+func (a *Agent) WorkspaceAgentOptions() map[string]any {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	opts := map[string]any{}
+	if len(a.configEnv) > 0 {
+		env := make(map[string]string, len(a.configEnv))
+		for _, e := range a.configEnv {
+			if k, v, ok := strings.Cut(e, "="); ok {
+				env[k] = v
+			}
+		}
+		opts["env"] = env
+	}
+	return opts
 }
 
 // PermissionModes returns all supported permission modes.

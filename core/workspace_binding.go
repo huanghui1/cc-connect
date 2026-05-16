@@ -103,6 +103,7 @@ func (m *WorkspaceBindingManager) lookupLocked(projectKey, channelKey string) *W
 func (m *WorkspaceBindingManager) Bind(projectKey, channelKey, channelName, workspace string) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	slog.Debug("workspace bindings: Bind called", "projectKey", projectKey, "channelKey", channelKey, "workspace", workspace, "storePath", m.storePath)
 	m.refreshLocked()
 	if m.bindings[projectKey] == nil {
 		m.bindings[projectKey] = make(map[string]*WorkspaceBinding)
@@ -167,6 +168,7 @@ func (m *WorkspaceBindingManager) ListByProject(projectKey string) map[string]*W
 
 func (m *WorkspaceBindingManager) saveLocked() {
 	if m.storePath == "" {
+		slog.Debug("workspace bindings: save skipped, storePath is empty")
 		return
 	}
 	data, err := json.MarshalIndent(m.bindings, "", "  ")
@@ -178,6 +180,7 @@ func (m *WorkspaceBindingManager) saveLocked() {
 		slog.Error("workspace bindings: save error", "err", err)
 		return
 	}
+	slog.Debug("workspace bindings: saved", "path", m.storePath, "entries", len(m.bindings))
 	if info, err := os.Stat(m.storePath); err == nil {
 		m.lastLoadedModTime = info.ModTime()
 		m.lastLoadedSize = info.Size()
